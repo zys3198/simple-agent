@@ -2,7 +2,7 @@
 
 一个通用 agent 内核 + 领域技能 + 对话界面。内核不认识任何领域；领域知识全在 `skills/` 目录里，改领域只加技能目录，不改内核。
 
-工具只有默认四件： `read` / `write` / `edit` / `bash`。
+工具只有默认四件： `read` / `write` / `edit` / `bash`；接了 MCP 之后多一件内置的 `tool_search`（按关键词取出外部工具），见下面的「MCP 工具」。
 
 自带三个生物医学技能，用两个一手数据库回答「基因与疾病关联」类问题，并核验答案里每个标识符是不是真被工具返回过：
 
@@ -46,6 +46,33 @@ python3 server.py
 ```
 
 `run_server.sh` 用 `PYTHON` 环境变量指定解释器（默认 `python3`）。
+
+## MCP 工具
+
+配置文件放 `<容器>/.pi/mcp.json`（容器目录是 `.mainlines` 的上一级，不进 git），或用 `BIOAGENT_MCP_CONFIG` 指到别处。一个 stdio 与一个 HTTP 的例子：
+
+```json
+{
+  "mcpServers": {
+    "biomcp": {
+      "command": "uvx",
+      "args": ["--from", "biomcp-cli", "biomcp", "serve"],
+      "exposure": "deferred",
+      "timeout": 60
+    },
+    "open-targets": {
+      "url": "https://mcp.platform.opentargets.org/mcp",
+      "exposure": "direct",
+      "toolExposure": { "search_entities": "direct" }
+    }
+  }
+}
+```
+
+- `command` / `args` / `env` / `cwd` 是 stdio，`url` / `headers` 是 streamable HTTP；`env` 与 `headers` 的值支持 `${VAR}` 取环境变量、`!命令` 取命令输出。
+- `exposure` 三档：`direct` 进本轮工具清单、`deferred`（默认，靠 `tool_search` 按需取出）、`hidden` 不可调用；写 `codemode` 按 `deferred` 处理。`toolExposure` 可以按工具名单条指定。
+- `enabled: false` 跳过该条；坏条目跳过并在服务端日志给一行诊断，其它条目照常连。
+- 连接归每条会话：会话建时后台连，右栏顶部一行显示各 server 的连接状态。每次调用的原始结果落 `.tmp/responses/mcp-*.json`，答案里的引用照旧由 `verify.py` 核验。
 
 ## 一次提问发生了什么
 

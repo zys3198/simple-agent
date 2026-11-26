@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted } from 'vue';
-import { state, refresh, loadSpec, selectSession, fetchTurns } from './composables/useSessions.js';
+import { state, refresh, loadSpec, selectSession, fetchTurns, refreshMcp } from './composables/useSessions.js';
 import { replay } from './composables/useStream.js';
 import SessionList from './components/SessionList.vue';
 import Conversation from './components/Conversation.vue';
@@ -10,6 +10,7 @@ import TrajectoryRail from './components/TrajectoryRail.vue';
 onMounted(async () => {
   await refresh();
   await loadSpec();
+  await refreshMcp();
   if (state.current) {
     replay(await fetchTurns(state.current.id));
   } else if (state.list.length) {

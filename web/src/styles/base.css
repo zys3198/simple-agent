@@ -184,6 +184,25 @@ input, textarea { caret-color: var(--accent); }
 .turnmark span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .turnmark .chev { flex: none; transition: transform var(--t1) var(--ease-out); }
 .turnmark[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+/* step 层：一次请求一行骨架，展开是上下文、模型与工具卡片 */
+.step { margin-bottom: 2px; }
+.stepmark {
+  display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 4px 4px 14px;
+  border: 0; background: transparent; color: var(--muted); font-size: var(--fs-meta); text-align: left; cursor: pointer;
+}
+.stepmark:hover { color: var(--text); }
+.stepmark .what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stepmark .num { flex: none; font-variant-numeric: tabular-nums; }
+.stepmark .chev { flex: none; transition: transform var(--t1) var(--ease-out); }
+.stepmark[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.stepcards { padding-left: 8px; }
+.mcp-line {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: var(--s2) 4px;
+  color: var(--muted); font-size: var(--fs-meta); border-bottom: 1px solid var(--line);
+}
+.mcp-item { padding: 1px 6px; border: 1px solid var(--line); border-radius: var(--r1); }
+.mcp-item.mcp-connected { color: var(--text); }
+.mcp-item.mcp-failed, .mcp-item.mcp-disconnected { color: var(--bad); border-color: var(--bad); }
 .rec {
   position: relative; padding: 7px 10px; margin-bottom: 1px; border-radius: var(--r1);
   cursor: pointer; animation: rise-in var(--t2) var(--ease-out) both;

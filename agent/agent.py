@@ -35,12 +35,15 @@ class Agent:
         max_turns: int = 12,
         tool_execution: str = "parallel",
         force_final_answer: bool = False,
+        mcp=None,
     ):
         base_url, api_key = gateway_config()
         self.model = model
         self.max_turns = max_turns
         self.tool_execution = tool_execution
         self.force_final_answer = force_final_answer
+        # MCP 连接归调用方（Session）持，构造 agent 不连 server，/prompt 的原型因此也不连
+        self.mcp = mcp
         self.stream_fn = make_stream_fn(base_url, api_key)
         loaded = load_skills()
         self.skills: list[Skill] = loaded.skills
@@ -59,10 +62,20 @@ class Agent:
         self.turns_done = 0
         if self.context is None:
             tools = BuiltinTools(ROOT).as_tools()
+            if self.mcp is not None:
+                tools.append(self.mcp.tool_search_tool())
             self.context = AgentContext(
-                system_prompt=build_system_prompt(self.skills, [t.name for t in tools], str(ROOT)),
+                system_prompt=build_system_prompt(
+                    self.skills,
+                    [t.name for t in tools],
+                    str(ROOT),
+                    self.mcp.catalog() if self.mcp is not None else None,
+                ),
                 tools=tools,
             )
+            if self.mcp is not None:
+                self.context.tool_provider = lambda: tools + self.mcp.all_tools()
+                self.context.visible_provider = lambda: tools + self.mcp.visible_tools()
         context = self.context
         config = AgentLoopConfig(
             model=self.model,

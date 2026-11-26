@@ -112,6 +112,7 @@ export function replay(rows) {
       usage: usageOf(events),
       phase: 'done',
       fold: false,
+      railOpen: false,   // 历史轮默认收起，当前轮问的时候才展开
     };
   });
   chat.busy = false;

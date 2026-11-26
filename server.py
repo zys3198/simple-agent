@@ -40,6 +40,7 @@ from urllib.parse import parse_qs, urlparse
 
 from agent import Agent
 from agent.config import available_models
+from agent.mcp import McpRegistry, load_config
 from agent.prompts import build_system_prompt
 from agent.skills import load_skills
 
@@ -48,6 +49,7 @@ MAX_TURNS = 14
 SKILLS = load_skills().skills
 MODELS = available_models()
 ROOT = Path(__file__).parent
+MCP_CONFIG = load_config()
 
 # 文件面板只让人看工作目录里的文本，不跟到仓库根，也不进 .git
 FILE_DENY = {".git", "__pycache__", "node_modules"}
@@ -78,7 +80,7 @@ class Turn:
 
 @dataclass
 class Session:
-    """一条会话：模型侧上下文 + 可回放的记录。"""
+    """一条会话：模型侧上下文 + 可回放的记录 + 自己的一份 MCP 连接。"""
 
     id: str
     title: str = ""
@@ -87,13 +89,29 @@ class Session:
     turns: list[Turn] = field(default_factory=list)
     model: str = MODEL
     agent: Agent = None
+    mcp: McpRegistry = None
     cancel: threading.Event = field(default_factory=threading.Event)
     lock: threading.Lock = field(default_factory=threading.Lock)
 
     def __post_init__(self) -> None:
+        if self.mcp is None:
+            self.mcp = McpRegistry(MCP_CONFIG, ROOT)
         if self.agent is None:
-            self.agent = Agent(model=self.model, max_turns=MAX_TURNS, force_final_answer=True)
+            self.agent = Agent(model=self.model, max_turns=MAX_TURNS, force_final_answer=True, mcp=self.mcp)
             self.agent.cancelled = self.cancel
+            if self.cancel.is_set():
+                self.cancel.clear()
+
+    def start_mcp(self) -> None:
+        """会话建时后台连；从磁盘恢复的旧会话等到第一次用到再连。"""
+        if self.mcp.started:
+            return
+        self.mcp.start()
+        for line in self.mcp.diagnostics:
+            print(f"[mcp] {line}", file=sys.stderr)
+
+    def close(self) -> None:
+        self.mcp.close()
 
     def set_model(self, model: str) -> None:
         """换模型不重开上下文：已发生的对话原样留着，下一轮用新模型。"""
@@ -157,6 +175,7 @@ def new_session() -> Session:
         session = Session(id=uuid.uuid4().hex[:12])
         SESSIONS[session.id] = session
         session.save()
+    session.start_mcp()
     return session
 
 
@@ -366,8 +385,29 @@ class Handler(BaseHTTPRequestHandler):
                     "system_prompt": build_system_prompt(),
                     "tools": [{"name": t.name, "description": t.description} for t in context.tools],
                     "skills": [{"name": s.name, "description": s.description} for s in SKILLS],
+                    # 配置层面能看到的 MCP server；连接状态按会话看 /mcp
+                    "mcp": {
+                        "config": str(MCP_CONFIG.path),
+                        "servers": [
+                            {
+                                "name": s.name,
+                                "kind": s.kind,
+                                "exposure": s.exposure,
+                                "description": s.description,
+                            }
+                            for s in MCP_CONFIG.servers
+                        ],
+                        "diagnostics": MCP_CONFIG.diagnostics,
+                    },
                 }
             )
+        elif self.path == "/mcp":
+            session = self._current()
+            if session is None:
+                self._send_json({"servers": [], "surfaced": [], "diagnostics": MCP_CONFIG.diagnostics})
+                return
+            session.start_mcp()
+            self._send_json(session.mcp.snapshot())
         elif self.path.startswith("/files"):
             self._files()
         elif self.path.startswith("/file"):
@@ -431,6 +471,7 @@ class Handler(BaseHTTPRequestHandler):
                 with STORE_LOCK:
                     SESSIONS.pop(session.id, None)
                     session.path().unlink(missing_ok=True)
+                session.close()
                 self._send_json({"ok": True})
             else:
                 self.send_error(404)
@@ -443,14 +484,41 @@ class Handler(BaseHTTPRequestHandler):
         if not question:
             self._send_json({"error": "question required"}, status=400)
             return
-        session = self._current() or new_session()
+        session = self._current()
+
+        # 斜杠白名单直接执行：/new 换会话、/clear 清上下文，不进模型也不留 turn
+        if question in ("/new", "/clear"):
+            if question == "/new":
+                session = new_session()
+                answer = "已新建会话。"
+            else:
+                session = session or new_session()
+                session.agent.reset()
+                session.cancel.clear()
+                answer = "上下文已清空（记录保留）。"
+            self._ndjson_headers(session)
+            self.wfile.write(
+                (json.dumps(
+                    {
+                        "type": "final",
+                        "answer": answer,
+                        "turns": 0,
+                        "calls": 0,
+                        "verification": {},
+                        "session": session.meta(),
+                        "command": question[1:],
+                    },
+                    ensure_ascii=False,
+                ) + "\n").encode()
+            )
+            return
+
+        session = session or new_session()
+        session.start_mcp()
+        # 不认识的 /xxx 原样当问题发；只展开白名单里的技能名
         prompt = expand_skill_prefix(question)
 
-        self.send_response(200)
-        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Set-Cookie", f"sid={session.id}; Path=/; SameSite=Lax")
-        self.end_headers()
+        self._ndjson_headers(session)
 
         def write(payload: dict) -> None:
             self.wfile.write((json.dumps(payload, ensure_ascii=False, default=_encode) + "\n").encode())
@@ -460,12 +528,28 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass  # 用户关掉页面，线程自行结束
 
+    def _ndjson_headers(self, session: Session) -> None:
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Set-Cookie", f"sid={session.id}; Path=/; SameSite=Lax")
+        self.end_headers()
+
     def log_message(self, *args) -> None:
         pass
 
 
 if __name__ == "__main__":
     load_all()
+    for line in MCP_CONFIG.diagnostics:
+        print(f"[mcp] {line}", file=sys.stderr)
     server = ThreadingHTTPServer(("0.0.0.0", 8765), Handler)
     print(f"Agent demo: http://localhost:8765  ({len(SESSIONS)} 条历史会话)")
-    server.serve_forever()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        for session in list(SESSIONS.values()):
+            session.close()
+        server.server_close()

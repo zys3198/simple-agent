@@ -1,5 +1,6 @@
 import asyncio
 import inspect
+import json
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field, replace
@@ -29,6 +30,16 @@ class AgentContext:
     system_prompt: str
     messages: list[AgentMessage] = field(default_factory=list)
     tools: list[AgentTool] = field(default_factory=list)
+    # MCP 工具随时会新增或撤下，所以执行与请求各留一个取当前清单的口子；不设就用 tools
+    tool_provider: Callable[[], list[AgentTool]] | None = None
+    visible_provider: Callable[[], list[AgentTool]] | None = None
+
+    def all_tools(self) -> list[AgentTool]:
+        return self.tool_provider() if self.tool_provider else self.tools
+
+    def request_tools(self) -> list[AgentTool]:
+        """本轮请求带给模型的工具：内置工具 + direct + tool_search 取出过的。"""
+        return self.visible_provider() if self.visible_provider else self.all_tools()
 
 
 @dataclass
@@ -99,6 +110,8 @@ async def run_loop(context: AgentContext, new_messages: list[AgentMessage], conf
         first_turn = False
 
         message = await stream_assistant_response(context, config, emit)
+        # 助手消息必须进上下文：下一条 tool 消息要跟着带 tool_calls 的那条，否则下一轮线格式不成立
+        context.messages.append(message)
         new_messages.append(message)
 
         # 硬停止：模型调用失败或中止，不再进入下一轮
@@ -134,6 +147,7 @@ async def run_loop(context: AgentContext, new_messages: list[AgentMessage], conf
 async def stream_assistant_response(context: AgentContext, config: AgentLoopConfig, emit: Callable) -> AssistantMessage:
     llm_messages = default_convert_to_llm(context.messages)
     wire = to_openai_messages(context.system_prompt, llm_messages)
+    tools = context.request_tools()
     await emit_event(
         emit,
         {
@@ -141,11 +155,16 @@ async def stream_assistant_response(context: AgentContext, config: AgentLoopConf
             "ts": time.time(),
             "model": config.model,
             "message_count": len(wire),
+            # 上下文卡片另列工具定义长度，正文与工具参数都按序列化后长度计
+            "tools_chars": sum(
+                len(t.name) + len(t.description) + len(json.dumps(t.parameters, ensure_ascii=False)) for t in tools
+            ),
+            "tool_count": len(tools),
             # 给界面的上下文清单：每条只用角色、字数与开头一行，不把全文再传一遍
             "messages": [
                 {
                     "role": m.get("role", "?"),
-                    "chars": len(m.get("content") or ""),
+                    "chars": _message_chars(m),
                     "preview": " ".join(str(m.get("content") or "").split())[:60],
                 }
                 for m in wire
@@ -156,7 +175,7 @@ async def stream_assistant_response(context: AgentContext, config: AgentLoopConf
     async def forward(delta: dict) -> None:
         await emit_event(emit, delta)
 
-    message = await config.stream_fn(config.model, wire, context.tools, forward)
+    message = await config.stream_fn(config.model, wire, tools, forward)
     message.timestamp = time.time()
     await emit_event(emit, {"type": "message_start", "message": message})
     await emit_event(
@@ -200,12 +219,12 @@ async def execute_one(context: AgentContext, call: ToolCall, config: AgentLoopCo
         {"type": "tool_execution_start", "ts": started, "tool_call_id": call.id, "tool_name": call.name, "args": call.arguments},
     )
 
-    tool = find_tool(context.tools, call.name)
+    tool = find_tool(context.all_tools(), call.name)
     result: ToolResult
     if call.arguments_error:
         result = ToolResult(content=f"参数不是合法 JSON：{call.arguments_error}", is_error=True)
     elif tool is None:
-        result = ToolResult(content=f"没有名为 {call.name} 的工具，可用工具：{', '.join(t.name for t in context.tools)}", is_error=True)
+        result = ToolResult(content=f"没有名为 {call.name} 的工具，可用工具：{', '.join(t.name for t in context.all_tools())}", is_error=True)
     else:
         invalid = validate_tool_arguments(tool, call.arguments)
         if invalid:
@@ -233,6 +252,14 @@ async def execute_one(context: AgentContext, call: ToolCall, config: AgentLoopCo
          "is_error": result.is_error, "content": result.content},
     )
     return ToolResultMessage(tool_call_id=call.id, tool_name=call.name, content=result.content, is_error=result.is_error)
+
+
+def _message_chars(entry: dict) -> int:
+    """一条线格式消息的字数：正文加上工具调用参数的序列化长度。"""
+    total = len(str(entry.get("content") or ""))
+    for call in entry.get("tool_calls") or []:
+        total += len(json.dumps(call, ensure_ascii=False))
+    return total
 
 
 def _error_result(call: ToolCall, reason: str) -> ToolResultMessage:
