@@ -24,6 +24,20 @@ docs/             架构与实现说明、动效规范、界面走查清单、�
 
 ## 跑起来
 
+### Docker（默认）
+
+双击 `启动.cmd`，或在 WSL 里执行：
+
+```bash
+bash docker-up.sh
+```
+
+脚本会构建 `simple-agent:local`（Node 阶段构建前端，Python 阶段装运行依赖），启动容器 `simple-agent`，并输出 `http://<WSL 地址>:8765`。停止用 `停止.cmd` 或 `docker stop simple-agent`。
+
+容器挂载三处：`~/.pi/agent/models.json`（模型网关配置）、容器根 `.pi/mcp.json`（MCP 配置）、仓库 `.tmp/`（会话与运行产物）。模型网关地址与凭据也可以直接用环境变量覆盖；构建和运行默认走 `http://172.20.0.1:7890` 代理，换机器时用 `SIMPLE_AGENT_PROXY` 改。
+
+### 本地 Python（开发用）
+
 需要 Python 3.10+ 与 PyYAML；前端需要 Node 18+。
 
 ```bash
