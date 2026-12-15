@@ -7,13 +7,18 @@ export const state = reactive({
   spec: null,     // /prompt 的返回
   model: '',
   mcp: null,      // /mcp 的返回：服务端连接状态、已取出的工具、配置诊断
+  loading: true,  // 会话列表首帧还没到，侧栏画骨架行
 });
 
 export async function refresh() {
-  const data = await (await fetch('/sessions')).json();
-  state.list = data.sessions;
-  if (!state.current && data.current) state.current = data.sessions.find(s => s.id === data.current) || null;
-  if (state.current) state.model = state.current.model || state.model;
+  try {
+    const data = await (await fetch('/sessions')).json();
+    state.list = data.sessions;
+    if (!state.current && data.current) state.current = data.sessions.find(s => s.id === data.current) || null;
+    if (state.current) state.model = state.current.model || state.model;
+  } finally {
+    state.loading = false;
+  }
 }
 
 export async function loadSpec() {

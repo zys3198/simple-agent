@@ -168,8 +168,10 @@ function menuKey(e) {
 }
 
 function onKeydown(e) {
+  // 输入法组合期间（含候选框里的回车与 Esc）按键归输入法，不触发菜单或发送
+  if (e.isComposing || e.keyCode === 229) return;
   if (menuKey(e)) return;
-  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
 }
 
 async function send() {
@@ -200,6 +202,8 @@ async function send() {
 }
 
 function onEsc(e) {
+  // Esc 也可能是取消输入法候选，别把它当成中止
+  if (e.isComposing || e.keyCode === 229) return;
   if (e.key === 'Escape' && chat.busy) { e.preventDefault(); abort(); }
 }
 

@@ -83,7 +83,8 @@ def to_openai_messages(system_prompt: str, messages: list[AgentMessage]) -> list
                         "type": "function",
                         "function": {
                             "name": c.name,
-                            "arguments": c.arguments_error or _dumps(c.arguments),
+                            # 永远发解析出的参数对象；解析失败时 arguments 是空对象，错误已经写进 tool 结果
+                            "arguments": _dumps(c.arguments),
                         },
                     }
                     for c in m.tool_calls

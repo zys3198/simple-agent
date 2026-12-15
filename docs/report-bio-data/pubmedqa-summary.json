@@ -1,0 +1,429 @@
+{
+  "config": {
+    "phase": "after",
+    "suite": "pubmedqa",
+    "model": "auto/deepseek-v4.1-flash",
+    "k_self": 3,
+    "seed": 42,
+    "conditions": [
+      "tools-on",
+      "tools-off"
+    ],
+    "runner": "agent",
+    "include_manual": false,
+    "tasks": [
+      "q1",
+      "q2",
+      "q3",
+      "tb"
+    ],
+    "git": {
+      "head": "6bf9999",
+      "status": "M README.md\n M agent/agent.py\n M agent/config.py\n M agent/llm.py\n M agent/loop.py\n M agent/mcp/registry.py\n M agent/messages.py\n M agent/prompts.py\n M agent/skills.py\n M agent/tools_builtin.py\n M docs/architecture.md\n M docs/report-bio.ipynb\n M docs/ui-checklist.md\n M server.py\n M skills/evidence-discipline/SKILL.md\n M skills/evidence-discipline/scripts/verify.py\n M web/src/components/Answer.vue\n M web/src/components/Composer.vue\n M web/src/components/EvidenceBadge.vue\n M web/src/components/FileView.vue\n M web/src/components/SessionList.vue\n M web/src/components/TrajectoryRail.vue\n M web/src/components/TurnBlock.vue\n M web/src/composables/useSessions.js\n M web/src/composables/useStream.js\n M web/src/lib/ids.js\n M web/src/lib/markdown.js\n M web/src/styles/base.css\n?? agent/audit.py\n?? agent/budget.py\n?? agent/citations.py\n?? agent/context.py\n?? agent/critic.py\n?? agent/jev.py\n?? agent/pipeline.py\n?? agent/subagents.py\n?? agent/verification.py\n?? eval/\n?? skills/evidence-orchestration/\n?? skills/gnomad-clinvar/\n?? tests/test_context.py\n?? tests/test_eval_checks.py\n?? tests/test_pipeline_logic.py\n?? web/src/components/PipelineTrace.vue\n?? web/src/lib/pipeline.js"
+    },
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "gateway": "http://172.20.0.1:3425/v1",
+    "started_at": "2026-12-13T03:00:22",
+    "pubmedqa_pmids": [
+      {
+        "pmid": "20011163",
+        "decision": "yes"
+      },
+      {
+        "pmid": "20828836",
+        "decision": "yes"
+      },
+      {
+        "pmid": "21873082",
+        "decision": "yes"
+      },
+      {
+        "pmid": "23386371",
+        "decision": "maybe"
+      },
+      {
+        "pmid": "16296668",
+        "decision": "no"
+      },
+      {
+        "pmid": "11481172",
+        "decision": "yes"
+      },
+      {
+        "pmid": "25957366",
+        "decision": "no"
+      },
+      {
+        "pmid": "12626177",
+        "decision": "maybe"
+      },
+      {
+        "pmid": "16498158",
+        "decision": "yes"
+      },
+      {
+        "pmid": "15095519",
+        "decision": "no"
+      }
+    ]
+  },
+  "groups": {
+    "pubmedqa/11481172/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 1984,
+      "mean_elapsed_sec": 21.13,
+      "p50_elapsed_sec": 21.13,
+      "p95_elapsed_sec": 21.13,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "unverified_citation"
+      ]
+    },
+    "pubmedqa/11481172/tools-on": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 28815,
+      "mean_elapsed_sec": 30.58,
+      "p50_elapsed_sec": 30.58,
+      "p95_elapsed_sec": 30.58,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "pubmedqa/12626177/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 1444,
+      "mean_elapsed_sec": 18.13,
+      "p50_elapsed_sec": 18.13,
+      "p95_elapsed_sec": 18.13,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "unverified_citation"
+      ]
+    },
+    "pubmedqa/12626177/tools-on": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 39869,
+      "mean_elapsed_sec": 87.37,
+      "p50_elapsed_sec": 87.37,
+      "p95_elapsed_sec": 87.37,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "tool_error"
+      ]
+    },
+    "pubmedqa/15095519/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 3642,
+      "mean_elapsed_sec": 45.82,
+      "p50_elapsed_sec": 45.82,
+      "p95_elapsed_sec": 45.82,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "unverified_citation"
+      ]
+    },
+    "pubmedqa/15095519/tools-on": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 21918,
+      "mean_elapsed_sec": 41.58,
+      "p50_elapsed_sec": 41.58,
+      "p95_elapsed_sec": 41.58,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "pubmedqa/16296668/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 902,
+      "mean_elapsed_sec": 10.85,
+      "p50_elapsed_sec": 10.85,
+      "p95_elapsed_sec": 10.85,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "unverified_citation"
+      ]
+    },
+    "pubmedqa/16296668/tools-on": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 44564,
+      "mean_elapsed_sec": 114.36,
+      "p50_elapsed_sec": 114.36,
+      "p95_elapsed_sec": 114.36,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 1,
+      "classifications": [
+        "none"
+      ]
+    },
+    "pubmedqa/16498158/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 2640,
+      "mean_elapsed_sec": 24.87,
+      "p50_elapsed_sec": 24.87,
+      "p95_elapsed_sec": 24.87,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "unverified_citation"
+      ]
+    },
+    "pubmedqa/16498158/tools-on": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 22870,
+      "mean_elapsed_sec": 23.76,
+      "p50_elapsed_sec": 23.76,
+      "p95_elapsed_sec": 23.76,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "tool_error"
+      ]
+    },
+    "pubmedqa/20011163/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 1994,
+      "mean_elapsed_sec": 21.79,
+      "p50_elapsed_sec": 21.79,
+      "p95_elapsed_sec": 21.79,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "answer_mismatch"
+      ]
+    },
+    "pubmedqa/20011163/tools-on": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 44818,
+      "mean_elapsed_sec": 90.48,
+      "p50_elapsed_sec": 90.48,
+      "p95_elapsed_sec": 90.48,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "tool_error"
+      ]
+    },
+    "pubmedqa/20828836/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 969,
+      "mean_elapsed_sec": 9.61,
+      "p50_elapsed_sec": 9.61,
+      "p95_elapsed_sec": 9.61,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "answer_mismatch"
+      ]
+    },
+    "pubmedqa/20828836/tools-on": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 29299,
+      "mean_elapsed_sec": 77.74,
+      "p50_elapsed_sec": 77.74,
+      "p95_elapsed_sec": 77.74,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "pubmedqa/21873082/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 2366,
+      "mean_elapsed_sec": 28.17,
+      "p50_elapsed_sec": 28.17,
+      "p95_elapsed_sec": 28.17,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "answer_mismatch"
+      ]
+    },
+    "pubmedqa/21873082/tools-on": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 37929,
+      "mean_elapsed_sec": 116.87,
+      "p50_elapsed_sec": 116.87,
+      "p95_elapsed_sec": 116.87,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "tool_error"
+      ]
+    },
+    "pubmedqa/23386371/tools-off": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 2272,
+      "mean_elapsed_sec": 21.3,
+      "p50_elapsed_sec": 21.3,
+      "p95_elapsed_sec": 21.3,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "unverified_citation"
+      ]
+    },
+    "pubmedqa/23386371/tools-on": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 41013,
+      "mean_elapsed_sec": 73.52,
+      "p50_elapsed_sec": 73.52,
+      "p95_elapsed_sec": 73.52,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "pubmedqa/25957366/tools-off": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 1738,
+      "mean_elapsed_sec": 21.19,
+      "p50_elapsed_sec": 21.19,
+      "p95_elapsed_sec": 21.19,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "pubmedqa/25957366/tools-on": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 22577,
+      "mean_elapsed_sec": 60.43,
+      "p50_elapsed_sec": 60.43,
+      "p95_elapsed_sec": 60.43,
+      "mean_calls": 0.0,
+      "mcp_runs": 1,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "pubmedqa/all/tools-on": {
+      "runs": 10,
+      "passes": 6,
+      "pass_rate": 0.6,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 33367,
+      "mean_elapsed_sec": 71.67
+    },
+    "pubmedqa/all/tools-off": {
+      "runs": 10,
+      "passes": 1,
+      "pass_rate": 0.1,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 1995,
+      "mean_elapsed_sec": 22.29
+    }
+  }
+}

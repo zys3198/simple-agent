@@ -1,0 +1,183 @@
+{
+  "config": {
+    "phase": "after",
+    "suite": "self",
+    "model": "auto/deepseek-v4.1-flash",
+    "k_self": 3,
+    "seed": 42,
+    "conditions": [
+      "tools-on",
+      "tools-off"
+    ],
+    "runner": "pipeline",
+    "include_manual": false,
+    "tasks": [
+      "q1",
+      "q2",
+      "q3",
+      "tb"
+    ],
+    "git": {
+      "head": "6bf9999",
+      "status": "M README.md\n M agent/agent.py\n M agent/config.py\n M agent/llm.py\n M agent/loop.py\n M agent/mcp/registry.py\n M agent/messages.py\n M agent/prompts.py\n M agent/skills.py\n M agent/tools_builtin.py\n M docs/architecture.md\n M docs/report-bio.ipynb\n M docs/ui-checklist.md\n M server.py\n M skills/evidence-discipline/SKILL.md\n M skills/evidence-discipline/scripts/verify.py\n M web/src/components/Answer.vue\n M web/src/components/Composer.vue\n M web/src/components/EvidenceBadge.vue\n M web/src/components/FileView.vue\n M web/src/components/SessionList.vue\n M web/src/components/TrajectoryRail.vue\n M web/src/components/TurnBlock.vue\n M web/src/composables/useSessions.js\n M web/src/composables/useStream.js\n M web/src/lib/ids.js\n M web/src/lib/markdown.js\n M web/src/styles/base.css\n?? agent/audit.py\n?? agent/budget.py\n?? agent/citations.py\n?? agent/context.py\n?? agent/critic.py\n?? agent/jev.py\n?? agent/pipeline.py\n?? agent/subagents.py\n?? agent/verification.py\n?? eval/\n?? skills/evidence-orchestration/\n?? skills/gnomad-clinvar/\n?? tests/test_context.py\n?? tests/test_eval_checks.py\n?? tests/test_pipeline_logic.py\n?? web/src/components/PipelineTrace.vue\n?? web/src/lib/pipeline.js"
+    },
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "gateway": "http://172.20.0.1:3425/v1",
+    "started_at": "2026-12-13T02:28:07"
+  },
+  "groups": {
+    "self/q1/tools-off": {
+      "runs": 3,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 6519,
+      "mean_elapsed_sec": 46.06,
+      "p50_elapsed_sec": 52.77,
+      "p95_elapsed_sec": 52.9,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "answer_mismatch"
+      ]
+    },
+    "self/q1/tools-on": {
+      "runs": 3,
+      "passes": 3,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 19920,
+      "mean_elapsed_sec": 94.2,
+      "p50_elapsed_sec": 95.9,
+      "p95_elapsed_sec": 96.79,
+      "mean_calls": 3.67,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "self/q2/tools-off": {
+      "runs": 3,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 7818,
+      "mean_elapsed_sec": 51.66,
+      "p50_elapsed_sec": 53.52,
+      "p95_elapsed_sec": 53.59,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "answer_mismatch"
+      ]
+    },
+    "self/q2/tools-on": {
+      "runs": 3,
+      "passes": 3,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 25945,
+      "mean_elapsed_sec": 107.26,
+      "p50_elapsed_sec": 104.07,
+      "p95_elapsed_sec": 126.26,
+      "mean_calls": 4.33,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "self/q3/tools-off": {
+      "runs": 3,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 5048,
+      "mean_elapsed_sec": 35.77,
+      "p50_elapsed_sec": 36.77,
+      "p95_elapsed_sec": 40.68,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "answer_mismatch"
+      ]
+    },
+    "self/q3/tools-on": {
+      "runs": 3,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 29859,
+      "mean_elapsed_sec": 120.37,
+      "p50_elapsed_sec": 120.09,
+      "p95_elapsed_sec": 135.36,
+      "mean_calls": 4.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "answer_mismatch"
+      ]
+    },
+    "self/tb/tools-off": {
+      "runs": 3,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 7187,
+      "mean_elapsed_sec": 60.94,
+      "p50_elapsed_sec": 43.75,
+      "p95_elapsed_sec": 95.61,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "answer_mismatch"
+      ]
+    },
+    "self/tb/tools-on": {
+      "runs": 3,
+      "passes": 3,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 24123,
+      "mean_elapsed_sec": 123.27,
+      "p50_elapsed_sec": 109.95,
+      "p95_elapsed_sec": 156.22,
+      "mean_calls": 3.67,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ]
+    },
+    "self/all/tools-on": {
+      "runs": 12,
+      "passes": 9,
+      "pass_rate": 0.75,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 24962,
+      "mean_elapsed_sec": 111.27
+    },
+    "self/all/tools-off": {
+      "runs": 12,
+      "passes": 0,
+      "pass_rate": 0.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 6643,
+      "mean_elapsed_sec": 48.61
+    }
+  }
+}

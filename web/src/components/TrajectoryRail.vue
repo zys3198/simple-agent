@@ -7,9 +7,34 @@ import { state, refreshMcp } from '../composables/useSessions.js';
 import RecordCard from './RecordCard.vue';
 import FileView from './FileView.vue';
 import PromptSheet from './PromptSheet.vue';
+import PipelineTrace from './PipelineTrace.vue';
 
 const body = ref(null);
 const stepOpen = reactive({});   // `${turn}:${step}` → 展开；不落盘，刷新回到收起
+const stripBtn = ref(null);      // 收起态的窄条按钮
+const closeBtn = ref(null);      // 展开后的收起按钮
+const floatOpenBtn = ref(null);  // 窄屏浮起的打开按钮
+
+/* 触发按钮开合后会消失，焦点交给对面那个按钮，别掉到 body 上 */
+async function handleOpen() {
+  openRail();
+  await nextTick();
+  closeBtn.value?.focus();
+}
+
+async function handleClose() {
+  const floating = rail.floating;
+  closeRail();
+  await nextTick();
+  (floating ? floatOpenBtn.value : stripBtn.value)?.focus();
+}
+
+/* 窄屏覆盖层按 Esc 收起，焦点回到打开按钮 */
+function onRailKey(e) {
+  if (e.key !== 'Escape' || !rail.floating || !rail.open) return;
+  e.preventDefault();
+  handleClose();
+}
 
 function skillOf(args) {
   const path = (args && (args.path || args.command)) || '';
@@ -29,6 +54,13 @@ function tokenText(usage, key) {
   const value = usage && usage[key];
   return value === undefined || value === null ? '' : `${value} tokens`;
 }
+
+/* 流水线事件由 PipelineTrace 展示，不在 step 里单独占一行 */
+const PIPELINE_EVENTS = new Set([
+  'route_decision', 'evidence_plan', 'subagent_start', 'subagent_end',
+  'verification_result', 'revision_requested', 'revision_end', 'fusion_result',
+  'critic_start', 'critic_result', 'decision', 'pipeline_end',
+]);
 
 /* 一次请求算一个 step：上下文 + 那条 assistant 消息 + 它带回来的全部工具结果 */
 function stepsOf(turn) {
@@ -53,7 +85,7 @@ function stepsOf(turn) {
       args[ev.tool_call_id] = ev.args || {};
     } else if (ev.type === 'tool_execution_end') {
       ensure().tools.push({ ...ev, args: args[ev.tool_call_id] || {} });
-    } else if (ev.type !== 'turn_start') {
+    } else if (ev.type !== 'turn_start' && !PIPELINE_EVENTS.has(ev.type)) {
       ensure().loose.push(ev);
     }
   }
@@ -92,9 +124,13 @@ function cardsOf(step) {
       kind: '上下文',
       tone: 'ctx',
       name: `${ctx.message_count} 条消息 · 工具 ${ctx.tool_count ?? '?'} 件`,
-      // 首次请求还没有 usage，这一栏就留空，不显示 0
-      num: [tokenText(usage, 'prompt_tokens'), ctx.tools_chars ? `工具定义 ${ctx.tools_chars} 字` : '', `${chars} 字`]
-        .filter(Boolean).join(' · '),
+      // 首次请求还没有 usage，这一栏就留空，不显示 0；前缀哈希用来核对 KV 缓存是否命中
+      num: [
+        tokenText(usage, 'prompt_tokens'),
+        ctx.prefix_hash ? `前缀 ${ctx.prefix_hash}` : '',
+        ctx.tools_chars ? `工具定义 ${ctx.tools_chars} 字` : '',
+        `${chars} 字`,
+      ].filter(Boolean).join(' · '),
       body: (ctx.messages || []).map((m, i) => `${i + 1}. ${m.role} · ${m.chars} 字\n${m.preview}`).join('\n\n'),
     });
   }
@@ -124,11 +160,20 @@ function cardsOf(step) {
   for (const ev of step.loose) {
     if (ev.type === 'loop_stop') recs.push({ kind: '停止', tone: 'err', name: ev.reason, num: '', body: '' });
     else if (ev.type === 'forced_final_answer') recs.push({ kind: '收束', tone: 'ctx', name: '预算用尽，要求不带工具作答', num: '', body: '' });
+    else if (ev.type === 'context_compressed') {
+      recs.push({
+        kind: '压缩',
+        tone: 'ctx',
+        name: `折叠 ${ev.count} 条旧工具结果`,
+        num: ev.prompt_tokens ? `${ev.prompt_tokens} tokens 触发` : '',
+        body: '',
+      });
+    }
   }
   return recs;
 }
 
-/* 收在一轮末尾、又不属于某个 step 的卡片：答案与终止原因 */
+/* 收在一轮末尾、又不属于某个 step 的卡片：答案 */
 function tailOf(turn) {
   const recs = [];
   if (turn.phase === 'done') {
@@ -188,16 +233,17 @@ watch(() => chat.turns.reduce((a, t) => a + t.events.length, 0), async () => {
 </script>
 
 <template>
-  <aside id="rightbar" class="rightbar" :class="{ floating: rail.floating, closed: !rail.open }">
+  <aside id="rightbar" class="rightbar" :class="{ floating: rail.floating, closed: !rail.open }"
+         :inert="rail.floating && !rail.open ? '' : null" @keydown="onRailKey">
     <div class="strip">
-      <button class="stripbtn" type="button" title="展开右栏" aria-label="展开右栏" @click="openRail()">
+      <button ref="stripBtn" class="stripbtn" type="button" title="展开右栏" aria-label="展开右栏" @click="handleOpen()">
         <PanelRightOpen :size="16" :stroke-width="1.75" />
       </button>
     </div>
     <div class="tabs" role="tablist">
       <button role="tab" :aria-selected="rail.tab === 'trajectory'" @click="rail.tab = 'trajectory'">轨迹</button>
       <button role="tab" :aria-selected="rail.tab === 'files'" @click="rail.tab = 'files'">文件</button>
-      <button class="collapse" type="button" title="收起右栏" aria-label="收起右栏" @click="closeRail()">
+      <button ref="closeBtn" class="collapse" type="button" title="收起右栏" aria-label="收起右栏" @click="handleClose()">
         <PanelRightClose :size="16" :stroke-width="1.75" class="ico" />
       </button>
     </div>
@@ -219,6 +265,7 @@ watch(() => chat.turns.reduce((a, t) => a + t.events.length, 0), async () => {
             </button>
             <div class="turngroup" v-show="g.open">
               <RecordCard :rec="g.user" />
+              <PipelineTrace :pipeline="g.turn.pipeline" :phase="g.turn.phase" />
               <div v-for="(s, j) in g.steps" :key="j" class="step">
                 <button class="stepmark" type="button" :aria-expanded="String(isOpen(g.index, j))"
                         @click="toggleStep(g.index, j)">
@@ -241,9 +288,9 @@ watch(() => chat.turns.reduce((a, t) => a + t.events.length, 0), async () => {
       </div>
     </div>
   </aside>
-  <div class="backdrop" :class="{ shown: rail.floating && rail.open }" @click="closeRail()"></div>
-  <button class="right-open" :class="{ shown: rail.floating && !rail.open }" type="button"
-          title="打开右栏" aria-label="打开右栏" @click="openRail()">
+  <div class="backdrop" :class="{ shown: rail.floating && rail.open }" @click="handleClose()"></div>
+  <button ref="floatOpenBtn" class="right-open" :class="{ shown: rail.floating && !rail.open }" type="button"
+          title="打开右栏" aria-label="打开右栏" @click="handleOpen()">
     <PanelRightOpen :size="16" :stroke-width="1.75" class="ico" />
   </button>
 </template>

@@ -1,11 +1,22 @@
 <script setup>
 import { computed } from 'vue';
 import { mdToHtml } from '../lib/markdown.js';
+import { describeCitation } from '../lib/ids.js';
 import CopyButton from './CopyButton.vue';
 
 const props = defineProps({ turn: Object });
 
-const html = computed(() => mdToHtml(props.turn.answer || '（没有返回正文）'));
+const resolve = computed(() => {
+  const verification = props.turn.verification || {};
+  const byId = new Map((verification.ledger || []).map(r => [r.identifier, r]));
+  const answer = props.turn.answer || '';
+  return id => describeCitation(id, (byId.get(id) || {}).snippet || '', answer);
+});
+
+const html = computed(() => mdToHtml(props.turn.answer || '（没有返回正文）', {
+  citations: (props.turn.verification || {}).cited || [],
+  describe: resolve.value,
+}));
 const meta = computed(() => {
   const t = props.turn;
   const parts = [`${t.answer.length} 字`];

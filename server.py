@@ -39,8 +39,10 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from agent import Agent
+from agent.audit import new_request_id
 from agent.config import available_models
 from agent.mcp import McpRegistry, load_config
+from agent.pipeline import EvidencePipeline, normalize_question
 from agent.prompts import build_system_prompt
 from agent.skills import load_skills
 
@@ -61,8 +63,12 @@ VERIFY = ROOT / "skills" / "evidence-discipline" / "scripts" / "verify.py"
 
 # 客户端只用这几类事件画过程，其余（message_start 等带整条消息的）不入库
 KEPT_EVENTS = {
-    "turn_start", "request_start", "message_end", "tool_execution_start", "tool_execution_end",
-    "loop_stop", "forced_final_answer",
+    "turn_start", "request_start", "context_compressed", "message_end",
+    "tool_execution_start", "tool_execution_end", "loop_stop", "forced_final_answer",
+    # pipeline 闭环的各阶段事件：路由、取证、核验、修订、融合、审稿、决策
+    "route_decision", "evidence_plan", "subagent_start", "subagent_end",
+    "verification_result", "revision_requested", "revision_end", "fusion_result",
+    "critic_start", "critic_result", "decision", "pipeline_end",
 }
 
 
@@ -76,6 +82,10 @@ class Turn:
     events: list[dict]
     at: float
     reasoning: str = ""
+    decision: str = ""
+    pipeline: dict = field(default_factory=dict)
+    request_id: str = ""
+    audit_path: str = ""
 
 
 @dataclass
@@ -96,11 +106,13 @@ class Session:
     def __post_init__(self) -> None:
         if self.mcp is None:
             self.mcp = McpRegistry(MCP_CONFIG, ROOT)
-        if self.agent is None:
-            self.agent = Agent(model=self.model, max_turns=MAX_TURNS, force_final_answer=True, mcp=self.mcp)
-            self.agent.cancelled = self.cancel
-            if self.cancel.is_set():
-                self.cancel.clear()
+        self.pipeline = EvidencePipeline(
+            model=self.model, max_turns=MAX_TURNS, force_final_answer=True, mcp=self.mcp
+        )
+        self.agent = self.pipeline.agent
+        self.agent.cancelled = self.cancel
+        if self.cancel.is_set():
+            self.cancel.clear()
 
     def start_mcp(self) -> None:
         """会话建时后台连；从磁盘恢复的旧会话等到第一次用到再连。"""
@@ -219,18 +231,16 @@ def stream_answer(session: Session, question: str, prompt: str, write) -> None:
     """question 是用户原话（入库与展示），prompt 是展开 /技能 之后真正发给模型的话。"""
     inbox: queue.Queue = queue.Queue()
     done = object()
-    events: list[dict] = []
     started = time.time()
 
     def work() -> None:
         def on_event(ev: dict) -> None:
-            events.append(ev)
             inbox.put(("event", ev))
 
         with session.lock:
             session.cancel.clear()
             try:
-                res = asyncio.run(session.agent.ask(prompt, on_event=on_event))
+                res = asyncio.run(session.pipeline.ask(question=question, prompt=prompt, on_event=on_event))
                 inbox.put(("result", res))
             except Exception as exc:  # noqa: BLE001 —— 任何崩溃都要让前端看到原因，而不是白屏
                 inbox.put(("failure", repr(exc)))
@@ -244,10 +254,13 @@ def stream_answer(session: Session, question: str, prompt: str, write) -> None:
             break
         if isinstance(item, tuple) and item[0] == "result":
             res = item[1]
+            events = res.events
             answer = res.answer
             if session.cancel.is_set() and not answer.strip():
                 answer = "已中止。上面是中断前的过程记录，需要完整答案请重新提问。"
-            verification = verify_citations(answer, started)
+            # pipeline 已带核验就不再重复跑一遍，只有它没给的时候才走技能脚本兜底
+            verification = res.verification or verify_citations(answer, started)
+            pipeline_summary = res.summary()
             session.add(
                 Turn(
                     question=question,
@@ -260,8 +273,14 @@ def stream_answer(session: Session, question: str, prompt: str, write) -> None:
                     reasoning="".join(
                         ev["text"] for ev in events if ev.get("type") == "reasoning_delta" and ev.get("text")
                     ),
+                    decision=res.decision.level,
+                    pipeline=pipeline_summary,
+                    request_id=res.request_id,
+                    audit_path=res.audit_path,
                 )
             )
+            if res.audit_error:
+                print(f"[audit] {res.request_id}: {res.audit_error}", file=sys.stderr)
             write(
                 {
                     "type": "final",
@@ -269,6 +288,10 @@ def stream_answer(session: Session, question: str, prompt: str, write) -> None:
                     "turns": res.turns,
                     "calls": len(res.tool_calls),
                     "verification": verification,
+                    "decision": res.decision.level,
+                    "pipeline": pipeline_summary,
+                    "request_id": res.request_id,
+                    "audit_path": res.audit_path,
                     "session": session.meta(),
                 }
             )
@@ -480,9 +503,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
             return
 
-        question = str(self._body().get("question", "")).strip()
-        if not question:
-            self._send_json({"error": "question required"}, status=400)
+        try:
+            question = normalize_question(self._body().get("question", "")).text
+        except ValueError as exc:
+            self._send_json({"error": str(exc)}, status=400)
             return
         session = self._current()
 
@@ -505,6 +529,7 @@ class Handler(BaseHTTPRequestHandler):
                         "turns": 0,
                         "calls": 0,
                         "verification": {},
+                        "request_id": new_request_id(),
                         "session": session.meta(),
                         "command": question[1:],
                     },

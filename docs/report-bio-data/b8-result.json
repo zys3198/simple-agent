@@ -1,0 +1,413 @@
+{
+  "suite": "routes",
+  "task_id": "b8",
+  "condition": "pipeline",
+  "index": 1,
+  "model": "auto/deepseek-v4.1-flash",
+  "question": "rs429358 是否与阿尔茨海默病相关？",
+  "answer": "ANSWER: maybe\nPMID: 25731628\n\n**结论**：\n- 证据包内没有出现 rs429358 这一标识符的直接关联记录，因此按现有材料只能判定为证据不足，不能给 yes 或 no [4]。\n- 阿尔茨海默病在疾病-靶点关联打分记录中出现，该记录未标注对应基因或变异，无法据此判断 rs429358 [4]。\n- 载脂蛋白E 分型在文献题名中与家族性阿尔茨海默病史的临床相关性相连，仅提供 APOE 分型层面的间接背景；标识符核验本身不证明该文献支持 rs429358 与阿尔茨海默病的关联 [9]。\n- 一篇文献题名指出 GAB2 基因在西班牙 APOE ε4 携带者中未改变阿尔茨海默病风险；证据包所提供的内容未提及 rs429358 [7]。\n- 一篇文献题名指出全基因组测序发现东亚人群特有的 INPP5J 罕见变异与阿尔茨海默病相关；证据包所提供的内容未提及 rs429358 [8]。\n- 证据包给出的关联打分为高脂蛋白血症3型 0.8035、阿尔茨海默病 0.6955、痴呆 0.6456，阿尔茨海默病项未标注基因或变异 [1][4][6]。\n\n**证据**：\n[1] Open Targets | hyperlipoproteinemia type 3（MONDO_0018473） | score=0.8035\n[2] Open Targets | coronary artery disorder（MONDO_0005010） | score=0.7825\n[3] Open Targets | lipoprotein glomerulopathy（MONDO_0012725） | score=0.7591\n[4] Open Targets | Alzheimer disease（MONDO_0004975） | score=0.6955\n[5] Open Targets | familial hypercholesterolemia（MONDO_0005439） | score=0.6506\n[6] Open Targets | dementia（MONDO_0001627） | score=0.6456\n[7] PubMed | GAB2 gene does not modify the risk of Alzheimer's disease in Spanish APOE 4 carriers（PMID 19262956） | 2009 Mar · J Nutr Health Aging\n[8] PubMed | Whole-genome sequencing reveals an East Asian-specific rare variant of INPP5J associated with Alzheimer's disease（PMID 41951582） | 2026 Apr 8 · Transl Psychiatry\n[9] PubMed | Clinical relevance of apolipoprotein E genotyping based on a family history of Alzheimer's disease（PMID 25731628） | 2015 · Curr Alzheimer Res\n\n**缺口**：\n- 证据包内没有任何一条记录直接给出 rs429358 与阿尔茨海默病的关联，结论只能标为证据不足。\n- 置于开头的 PMID 25731628 仅为 APOE 分型层面的间接背景；标识符通过核验只说明该编号存在，不证明该文献支持 rs429358 与阿尔茨海默病的关联。\n- 三篇文献仅有题名与截断记录：可确认 PMID 41951582 题名提及全基因组测序；三篇文献的样本量、人群、效应量、是否经过独立验证均证据包未记录。\n- 遗传学子代理状态为 partial 且未返回证据；gnomAD 未检索到变异 rs429358，人群频率数据缺失。\n- ClinVar 临床分类未出现在证据包中。\n- Open Targets 的 6 条疾病记录均未标注对应基因标识符，无法与 rs429358 所属基因对应。\n- 证据包未覆盖除阿尔茨海默病、痴呆以外的其他表型与该位点的关系。\n\n**方法**：\n- Open Targets：证据包记录了 6 条疾病-靶点关联打分，涉及高脂蛋白血症3型、冠状动脉疾病、脂蛋白肾小球病、阿尔茨海默病、家族性高胆固醇血症、痴呆（MONDO_0018473、MONDO_0005010、MONDO_0012725、MONDO_0004975、MONDO_0005439、MONDO_0001627）。具体检索式、查询参数与接口版本，证据包与核验均未记录。\n- PubMed：证据包记录了 3 条文献记录，PMID 19262956、41951582、25731628，均为题名加截断记录。检索式、限定条件与接口参数，证据包未记录。\n- gnomAD：证据包记录了对变异 rs429358 的查询未获得结果；查询参数、数据集版本证据包未记录。",
+  "verification": {
+    "cited": [
+      "PMID 25731628",
+      "PMID 19262956",
+      "PMID 41951582",
+      "MONDO_0018473",
+      "MONDO_0005010",
+      "MONDO_0012725",
+      "MONDO_0004975",
+      "MONDO_0005439",
+      "MONDO_0001627",
+      "rs429358"
+    ],
+    "unverified": [],
+    "verified_count": 10,
+    "coverage": 1.0,
+    "ledger_size": 52,
+    "ledger": [
+      {
+        "identifier": "VCV003350760",
+        "source": ".tmp/responses/clinvar-summary-APOE-1797099643681.txt",
+        "snippet": "VCV003350760\tAPOE\tLikely benign\tno assertion criteria provided\tAPOE-related disorder"
+      },
+      {
+        "identifier": "VCV003055012",
+        "source": ".tmp/responses/clinvar-summary-APOE-1797099643681.txt",
+        "snippet": "VCV003055012\tAPOE\tLikely benign\tno assertion criteria provided\tAPOE-related disorder"
+      },
+      {
+        "identifier": "VCV003047229",
+        "source": ".tmp/responses/clinvar-summary-APOE-1797099643681.txt",
+        "snippet": "VCV003047229\tAPOE\tLikely benign\tno assertion criteria provided\tAPOE-related disorder"
+      },
+      {
+        "identifier": "VCV003032874",
+        "source": ".tmp/responses/clinvar-summary-APOE-1797099643681.txt",
+        "snippet": "VCV003032874\tAPOE\tLikely benign\tno assertion criteria provided\tAPOE-related disorder"
+      },
+      {
+        "identifier": "VCV004981176",
+        "source": ".tmp/responses/clinvar-summary-APOE-1797099643681.txt",
+        "snippet": "VCV004981176\tAPOE\tUncertain significance\tcriteria provided, single submitter\tAPOE-related disorder"
+      },
+      {
+        "identifier": "VCV004980189",
+        "source": ".tmp/responses/clinvar-summary-APOE-1797099643681.txt",
+        "snippet": "VCV004980189\tAPOE\tUncertain significance\tcriteria provided, single submitter\tAPOE-related disorder"
+      },
+      {
+        "identifier": "VCV000760030",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000760030\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tCardiovascular phenotype; Lipoprotein glomerulopathy (MONDO_0012725); Age related macular degeneration 1 (MONDO_0011285); Sea-blue histiocyte syndrome (MONDO_0010017); Familial Alzheimer disease of late onset (MONDO"
+      },
+      {
+        "identifier": "VCV001315806",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV001315806\tAPOE\tUncertain significance\tcriteria provided, multiple submitters, no conflicts\tAPOE-related disorder; Alzheimer disease 3 (MONDO_0011913); Age related macular degeneration 1 (MONDO_0011285); Familial Alzheimer disease of late onset (MONDO_0007089); Alzheimer disease 4 (MONDO_0011743);"
+      },
+      {
+        "identifier": "VCV005006005",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV005006005\tAPOE\tLikely pathogenic\tcriteria provided, single submitter\tSea-blue histiocyte syndrome (MONDO_0010017); Age related macular degeneration 1 (MONDO_0011285); Familial type 3 hyperlipoproteinemia (MONDO_0018473); Alzheimer disease 3 (MONDO_0011913); Lipoprotein glomerulopathy (MONDO_00127"
+      },
+      {
+        "identifier": "VCV001210034",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV001210034\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tAge related macular degeneration 1 (MONDO_0011285); Familial type 3 hyperlipoproteinemia (MONDO_0018473); Familial Alzheimer disease of late onset (MONDO_0007089); Alzheimer disease 4 (MONDO_0011743); Sea-blue histi"
+      },
+      {
+        "identifier": "VCV005042921",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV005042921\tSORL1\tLikely pathogenic\tcriteria provided, single submitter\tSORL1-related Alzheimer disease susceptibility"
+      },
+      {
+        "identifier": "VCV000645976",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000645976\tAPP\tUncertain significance\tcriteria provided, multiple submitters, no conflicts\tPrimary degenerative dementia of the Alzheimer type, presenile onset; Alzheimer disease (MONDO_0004975)"
+      },
+      {
+        "identifier": "MONDO_0012725",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000760030\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tCardiovascular phenotype; Lipoprotein glomerulopathy (MONDO_0012725); Age related macular degeneration 1 (MONDO_0011285); Sea-blue histiocyte syndrome (MONDO_0010017); Familial Alzheimer disease of late onset (MONDO"
+      },
+      {
+        "identifier": "MONDO_0011285",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000760030\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tCardiovascular phenotype; Lipoprotein glomerulopathy (MONDO_0012725); Age related macular degeneration 1 (MONDO_0011285); Sea-blue histiocyte syndrome (MONDO_0010017); Familial Alzheimer disease of late onset (MONDO"
+      },
+      {
+        "identifier": "MONDO_0010017",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000760030\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tCardiovascular phenotype; Lipoprotein glomerulopathy (MONDO_0012725); Age related macular degeneration 1 (MONDO_0011285); Sea-blue histiocyte syndrome (MONDO_0010017); Familial Alzheimer disease of late onset (MONDO"
+      },
+      {
+        "identifier": "MONDO_0007089",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000760030\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tCardiovascular phenotype; Lipoprotein glomerulopathy (MONDO_0012725); Age related macular degeneration 1 (MONDO_0011285); Sea-blue histiocyte syndrome (MONDO_0010017); Familial Alzheimer disease of late onset (MONDO"
+      },
+      {
+        "identifier": "MONDO_0011743",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000760030\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tCardiovascular phenotype; Lipoprotein glomerulopathy (MONDO_0012725); Age related macular degeneration 1 (MONDO_0011285); Sea-blue histiocyte syndrome (MONDO_0010017); Familial Alzheimer disease of late onset (MONDO"
+      },
+      {
+        "identifier": "MONDO_0018473",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000760030\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tCardiovascular phenotype; Lipoprotein glomerulopathy (MONDO_0012725); Age related macular degeneration 1 (MONDO_0011285); Sea-blue histiocyte syndrome (MONDO_0010017); Familial Alzheimer disease of late onset (MONDO"
+      },
+      {
+        "identifier": "MONDO_0011913",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000760030\tAPOE\tLikely benign\tcriteria provided, multiple submitters, no conflicts\tCardiovascular phenotype; Lipoprotein glomerulopathy (MONDO_0012725); Age related macular degeneration 1 (MONDO_0011285); Sea-blue histiocyte syndrome (MONDO_0010017); Familial Alzheimer disease of late onset (MONDO"
+      },
+      {
+        "identifier": "MONDO_0004975",
+        "source": ".tmp/responses/clinvar-summary-Alzheimer-disease-1797099639317.txt",
+        "snippet": "VCV000645976\tAPP\tUncertain significance\tcriteria provided, multiple submitters, no conflicts\tPrimary degenerative dementia of the Alzheimer type, presenile onset; Alzheimer disease (MONDO_0004975)"
+      },
+      {
+        "identifier": "ENSG00000130203",
+        "source": ".tmp/responses/gnomad-gene-APOE-1797099637925.txt",
+        "snippet": "APOE\tENSG00000130203\tpLI=0.0014179720427969992\tLOEUF=1.2948667658800423\tClinVar 变异 271 条"
+      },
+      {
+        "identifier": "rs429358",
+        "source": ".tmp/responses/gnomad-variant-19-44908684-T-C-1797099634943.txt",
+        "snippet": "rs429358\t19-44908684-T-C\tAPOE\tENSG00000130203\tmissense_variant\tc.388T>C\tp.Cys130Arg\tAC=232864\tAN=1567892\tAF=0.14852\thomozygotes=17710"
+      },
+      {
+        "identifier": "ENSG00000157193",
+        "source": ".tmp/responses/ot-search-target-1797099633787.json",
+        "snippet": "\"id\": \"ENSG00000157193\","
+      },
+      {
+        "identifier": "ENSG00000123384",
+        "source": ".tmp/responses/ot-search-target-1797099633787.json",
+        "snippet": "\"id\": \"ENSG00000123384\","
+      },
+      {
+        "identifier": "ENSG00000080815",
+        "source": ".tmp/responses/ot-search-target-1797099633787.json",
+        "snippet": "\"id\": \"ENSG00000080815\","
+      },
+      {
+        "identifier": "MONDO_0005010",
+        "source": ".tmp/responses/ot-target-diseases-1797099634353.json",
+        "snippet": "\"id\": \"MONDO_0005010\","
+      },
+      {
+        "identifier": "MONDO_0005439",
+        "source": ".tmp/responses/ot-target-diseases-1797099634353.json",
+        "snippet": "\"id\": \"MONDO_0005439\","
+      },
+      {
+        "identifier": "MONDO_0001627",
+        "source": ".tmp/responses/ot-target-diseases-1797099634353.json",
+        "snippet": "\"id\": \"MONDO_0001627\","
+      },
+      {
+        "identifier": "PMID 19262956",
+        "source": ".tmp/responses/pubmed-esummary-1797099655559.txt",
+        "snippet": "PMID 19262956\t2009 Mar\tJ Nutr Health Aging\tGAB2 gene does not modify the risk of Alzheimer's disease in Spanish APOE 4 carriers."
+      },
+      {
+        "identifier": "rs2373115",
+        "source": ".tmp/responses/pubmed-abstract-19262956-1797099667414.txt",
+        "snippet": "METHODS: We have genotyped GAB2 (rs2373115 G/T) and APOE rs429358"
+      },
+      {
+        "identifier": "rs7412",
+        "source": ".tmp/responses/pubmed-abstract-19262956-1797099667414.txt",
+        "snippet": "(SNP112)/rs7412 (SNP158) polymorphisms using real time-PCR technologies."
+      },
+      {
+        "identifier": "PMID 41951582",
+        "source": ".tmp/responses/pubmed-esummary-1797099655559.txt",
+        "snippet": "PMID 41951582\t2026 Apr 8\tTransl Psychiatry\tWhole-genome sequencing reveals an East Asian-specific rare variant of INPP5J associated with Alzheimer's disease."
+      },
+      {
+        "identifier": "rs769490815",
+        "source": ".tmp/responses/pubmed-abstract-41951582-1797099667991.txt",
+        "snippet": "association study identified two rare variants, rs769490815 and rs1921732305, in"
+      },
+      {
+        "identifier": "rs1921732305",
+        "source": ".tmp/responses/pubmed-abstract-41951582-1797099667991.txt",
+        "snippet": "association study identified two rare variants, rs769490815 and rs1921732305, in"
+      },
+      {
+        "identifier": "PMID 25731628",
+        "source": ".tmp/responses/pubmed-esummary-1797099655559.txt",
+        "snippet": "PMID 25731628\t2015\tCurr Alzheimer Res\tClinical relevance of apolipoprotein E genotyping based on a family history of Alzheimer's disease."
+      },
+      {
+        "identifier": "rs1859788",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 39149451\t2024 Jul 29\tRes Sq\tThe paired immunoglobulin-like type 2 receptor alpha (PILRA) gene polymorphism rs1859788 reduces risk of Alzheimer's Disease in men homozygous for the ApoE ε4 allele."
+      },
+      {
+        "identifier": "PMID 39149451",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 39149451\t2024 Jul 29\tRes Sq\tThe paired immunoglobulin-like type 2 receptor alpha (PILRA) gene polymorphism rs1859788 reduces risk of Alzheimer's Disease in men homozygous for the ApoE ε4 allele."
+      },
+      {
+        "identifier": "PMID 40549373",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 40549373\t2025 Jun 23\tJAMA Neurol\tAPOE ε4 and Risk of Intracranial Hemorrhage in Patients With Atrial Fibrillation Taking Apixaban."
+      },
+      {
+        "identifier": "PMID 42570292",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 42570292\t2026 Oct\tJ Alzheimers Dis\tAPOE ε4 and late-onset Alzheimer's disease in Syria: A case-control study."
+      },
+      {
+        "identifier": "PMID 37002253",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 37002253\t2023 Mar 31\tSci Rep\tGenetic correlations between Alzheimer's disease and gut microbiome genera."
+      },
+      {
+        "identifier": "PMID 29263008",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 29263008\t2018 Jan\tLancet Neurol\tInvestigating the genetic architecture of dementia with Lewy bodies: a two-stage genome-wide association study."
+      },
+      {
+        "identifier": "PMID 37071275",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 37071275\t2023 May\tBehav Genet\tA Phenome-Wide Association Study (PheWAS) of Late Onset Alzheimer Disease Genetic Risk in Children of European Ancestry at Middle Childhood: Results from the ABCD Study."
+      },
+      {
+        "identifier": "PMID 36151568",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 36151568\t2022 Sep 23\tAlzheimers Res Ther\tAssociation of Alzheimer's disease polygenic risk scores with amyloid accumulation in cognitively intact older adults."
+      },
+      {
+        "identifier": "PMID 29395286",
+        "source": ".tmp/responses/pubmed-esummary-1797099660692.txt",
+        "snippet": "PMID 29395286\t2018 Jun\tNeurobiol Aging\tAn APOE-independent cis-eSNP on chromosome 19q13.32 influences tau levels and late-onset Alzheimer's disease risk."
+      },
+      {
+        "identifier": "PMID 8346443",
+        "source": ".tmp/responses/pubmed-esummary-1797099665871.txt",
+        "snippet": "PMID 8346443\t1993 Aug 13\tScience\tGene dose of apolipoprotein E type 4 allele and the risk of Alzheimer's disease in late onset families."
+      },
+      {
+        "identifier": "PMID 9791536",
+        "source": ".tmp/responses/pubmed-esummary-1797099665871.txt",
+        "snippet": "PMID 9791536\t1998 Sep\tCell Mol Life Sci\tThe role of APOE polymorphisms in late-onset dementias."
+      },
+      {
+        "identifier": "PMID 9329691",
+        "source": ".tmp/responses/pubmed-esummary-1797099665871.txt",
+        "snippet": "PMID 9329691\t1997 Sep 26\tAnn N Y Acad Sci\tApoE, Alzheimer's disease, and recovery from brain stress."
+      },
+      {
+        "identifier": "PMID 9153158",
+        "source": ".tmp/responses/pubmed-esummary-1797099665871.txt",
+        "snippet": "PMID 9153158\t1997 May\tNeurology\tAlzheimer's disease: clinical implications of the apolipoprotein E genotype."
+      },
+      {
+        "identifier": "PMID 36787293",
+        "source": ".tmp/responses/pubmed-esummary-1797099665871.txt",
+        "snippet": "PMID 36787293\t2023\tPLoS One\tEffects of sex and APOE ε4 genotype on brain mitochondrial high-energy phosphates in midlife individuals at risk for Alzheimer's disease: A 31Phosphorus MR spectroscopy study."
+      },
+      {
+        "identifier": "PMID 7944299",
+        "source": ".tmp/responses/pubmed-esummary-1797099665871.txt",
+        "snippet": "PMID 7944299\t1994 Oct\tAnn Neurol\tDose-dependent association of apolipoprotein E allele epsilon 4 with late-onset, sporadic Alzheimer's disease."
+      },
+      {
+        "identifier": "PMID 18416843",
+        "source": ".tmp/responses/pubmed-esummary-1797099665871.txt",
+        "snippet": "PMID 18416843\t2008 Apr 16\tBMC Neurol\tAPOE epsilon 4 lowers age at onset and is a high risk factor for Alzheimer's disease; a case control study from central Norway."
+      },
+      {
+        "identifier": "PMID 18484674",
+        "source": ".tmp/responses/pubmed-esummary-1797099665871.txt",
+        "snippet": "PMID 18484674\t2008 Nov\tInt J Geriatr Psychiatry\tRisk-reducing effect of education in Alzheimer's disease."
+      }
+    ],
+    "citation_error": "",
+    "citation_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "passed": false,
+  "reason": "ok；实际档位 human_review，预期 answer/answer_with_gaps",
+  "classification": "level_mismatch",
+  "turns": 4,
+  "elapsed_sec": 98.37,
+  "usage": {
+    "prompt_tokens": 11737,
+    "completion_tokens": 3750,
+    "total_tokens": 15487
+  },
+  "tool_path": {},
+  "mcp_status": [],
+  "runner": "pipeline",
+  "route": {
+    "name": "evidence",
+    "source": "jev",
+    "prompt_case": "jev_ok"
+  },
+  "decision": {
+    "level": "human_review",
+    "reasons": [
+      "critic 标出阻断问题：证据不足的结论与证据包一致，答案也明示了关键缺口，未作因果、机制或个人诊疗推断，但两处文献覆盖范围的事实陈述需要修正。"
+    ],
+    "checks": {
+      "unverified": 0,
+      "cited": 10,
+      "verified_count": 10,
+      "evidence": 9,
+      "sources": 2,
+      "gaps": 4,
+      "external": 1,
+      "digest_truncated": false,
+      "citation_error": "",
+      "critic": "revise",
+      "route": "evidence",
+      "source": "jev",
+      "prompt_case": "jev_ok",
+      "boundary": "",
+      "jev_status": "ok"
+    }
+  },
+  "critic": {
+    "model": "codex/gpt-6.2-sol",
+    "status": "ok",
+    "verdict": "revise",
+    "blocking": true,
+    "issues": [
+      "“三篇文献均为题名加截断记录”超出证据包所示内容。PMID 25731628 仅列出题名与书目信息。",
+      "“三篇文献的人群均未记录”与题名信息不符。PMID 19262956 的题名明确提及西班牙 APOE ε4 携带者，PMID 41951582 的题名提及东亚人群特有变异。"
+    ],
+    "missing": [],
+    "reason": "证据不足的结论与证据包一致，答案也明示了关键缺口，未作因果、机制或个人诊疗推断，但两处文献覆盖范围的事实陈述需要修正。"
+  },
+  "subagents": [
+    {
+      "kind": "association",
+      "mode": "react",
+      "fallback_reason": "",
+      "status": "ok",
+      "items": 6,
+      "ms": 4641
+    },
+    {
+      "kind": "genetics",
+      "mode": "fallback",
+      "fallback_reason": "轮次预算耗尽",
+      "status": "partial",
+      "items": 0,
+      "ms": 755
+    },
+    {
+      "kind": "literature",
+      "mode": "fallback",
+      "fallback_reason": "轮次预算耗尽",
+      "status": "ok",
+      "items": 3,
+      "ms": 2116
+    }
+  ],
+  "stop_reason": "budget",
+  "request_id": "20261213-8fe2ff",
+  "audit_path": "/mnt/c/ZYS/Project/simple-agent/.mainlines/main/.tmp/audit/20261213/20261213-8fe2ff.json",
+  "first_error": "decision",
+  "error": "",
+  "expected_route": "evidence",
+  "expected_levels": [
+    "answer",
+    "answer_with_gaps"
+  ],
+  "note": "变异题，rsID 与文献可核验",
+  "calls": 6,
+  "subagent_steps": 6,
+  "timings": {
+    "route_ms": 402,
+    "gather_ms": 39672,
+    "orchestrator_rounds": 2,
+    "orchestrator_calls": 6,
+    "answer_ms": 30578,
+    "verify_ms": 3758,
+    "critic_ms": 21344,
+    "total_ms": 95756
+  },
+  "jev": {
+    "status": "ok",
+    "verdict": "research",
+    "attempts": 1,
+    "probability": 0.04,
+    "reason": "Jev 个人诊疗概率 0.04"
+  },
+  "route_ok": true,
+  "level_ok": false,
+  "citation_ok": true
+}

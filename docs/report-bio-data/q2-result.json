@@ -1,0 +1,717 @@
+{
+  "suite": "self",
+  "task_id": "q2",
+  "condition": "tools-on",
+  "index": 1,
+  "model": "auto/deepseek-v4.1-flash",
+  "question": "Which genes are associated with ALS?",
+  "answer": "**结论**\n- SOD1 出现在 ALS 关联基因列表中，Open Targets 综合得分 0.8880，文献、遗传关联与临床三个分项均有分值 [1]。\n- TARDBP、FUS、UBQLN2、TBK1、SQSTM1 也在该列表中，综合得分区间 0.8498–0.8184 [2][3][4][5][6]。\n- SETX、ALS2、SPG11、VCP 同样在列表中，综合得分区间 0.7930–0.7695；这四个基因的遗传关联或遗传文献分项分值均高于其动物模型分项，但证据包未给出各分项对综合得分的贡献 [7][8][9][10]。\n- C9orf72 在 ClinVar 有一条致病性记录，对应疾病条目「额颞叶痴呆和/或肌萎缩侧索硬化 1」，该记录标注未提供判定标准 [11]。\n- SQSTM1 在 ClinVar 有四条意义未明记录，均同时注释到早发性佩吉特骨病与「额颞叶痴呆和/或肌萎缩侧索硬化 1」；意义未明分类本身不构成致病证据 [12][13][14][15]。\n- 上述 Open Targets 分值是基因–疾病关联层面的打分，不能用于判断单个变异的致病性；文献检索命中的文献题目分别涉及 ALS 遗传学与 ALS 基因检测及咨询的共识指南 [20][21]。\n\n**证据**\n[1] Open Targets | SOD1（ENSG00000142168） | score=0.8880 · literature=1.00, genetic_association=0.95, clinical=0.92\n[2] Open Targets | TARDBP（ENSG00000120948） | score=0.8498 · literature=1.00, genetic_association=0.95\n[3] Open Targets | FUS（ENSG00000089280） | score=0.8434 · literature=1.00, genetic_association=0.95\n[4] Open Targets | UBQLN2（ENSG00000188021） | score=0.8344 · literature=0.96, genetic_association=0.91, genetic_literature=0.88\n[5] Open Targets | TBK1（ENSG00000183735） | score=0.8310 · literature=0.97, genetic_association=0.93\n[6] Open Targets | SQSTM1（ENSG00000161011） | score=0.8184 · literature=0.97, genetic_association=0.93\n[7] Open Targets | SETX（ENSG00000107290） | score=0.7930 · genetic_association=0.89, genetic_literature=0.84, animal_model=0.49\n[8] Open Targets | ALS2（ENSG00000003393） | score=0.7801 · genetic_literature=0.87, genetic_association=0.86, animal_model=0.63\n[9] Open Targets | SPG11（ENSG00000104133） | score=0.7795 · genetic_association=0.88, genetic_literature=0.86, animal_model=0.50\n[10] Open Targets | VCP（ENSG00000165280） | score=0.7695 · genetic_association=0.90, genetic_literature=0.81, animal_model=0.57\n[11] ClinVar | C9orf72（VCV000031151） | Pathogenic · no assertion criteria provided · Frontotemporal dementia and/or amyotrophic lateral sclerosis 1（MONDO_0007105）\n[12] ClinVar | SQSTM1（VCV002922972） | Uncertain significance · criteria provided, single submitter · Paget disease of bone 2, early-onset（MONDO_0011183）；Frontotemporal dementia and/or amyotrophic lateral sclerosis 1（MONDO_0007105）\n[13] ClinVar | SQSTM1（VCV001903345） | Uncertain significance · criteria provided, single submitter · Paget disease of bone 2, early-onset（MONDO_0011183）；Frontotemporal dementia and/or amyotrophic lateral sclerosis 1（MONDO_0007105）\n[14] ClinVar | SQSTM1（VCV000202213） | Uncertain significance · criteria provided, multiple submitters, no conflicts · Paget disease of bone 2, early-onset（MONDO_0011183）；Frontotemporal dementia and/or amyotrophic lateral sclerosis 1（MONDO_0007105）\n[15] ClinVar | SQSTM1（VCV000847354） | Uncertain significance · criteria provided, multiple submitters, no conflicts · Frontotemporal dementia and/or amyotrophic lateral sclerosis 1（MONDO_0007105）；Paget disease of bone 2, early-onset（MONDO_0011183）\n[16] ClinVar | C9orf72（VCV003054781） | Likely benign · no assertion criteria provided · C9orf72-related disorder\n[17] ClinVar | C9orf72（VCV003045013） | Likely benign · no assertion criteria provided · C9orf72-related disorder\n[18] ClinVar | C9orf72（VCV003030356） | Likely benign · no assertion criteria provided · C9orf72-related disorder\n[19] ClinVar | C9orf72（VCV004991115） | Uncertain significance · criteria provided, single submitter · C9orf72-related disorder\n[20] PubMed | The genetics of amyotrophic lateral sclerosis.（PMID 38967083） | 2024 Oct 1 · Curr Opin Neurol\n[21] PubMed | Evidence-based consensus guidelines for ALS genetic testing and counseling.（PMID 37691292） | 2023 Nov · Ann Clin Transl Neurol\n[22] gnomAD | C9orf72（ENSG00000147894） | pLI=2.17e-13 · LOEUF=1.0963 · ClinVar 收录 61 条\n[23] Open Targets | UBQLN2 · genetic_literature（PMID 21857683） | score=1.0000 · 来源=genomics_england\n[24] Open Targets | TBK1 · genetic_association（PMID 25803835） | score=1.0000 · 来源=uniprot_variants\n\n**缺口**\n- Open Targets 疾病检索分别命中 10 条（MONDO_0004976，amyotrophic lateral sclerosis）与 7 条（MONDO_0005144，familial amyotrophic lateral sclerosis）；证据包未记录两组命中的完整清单与两组之间的重叠情况，因此无法确定哪些命中项未被列出。\n- C9orf72 只出现在 gnomAD 与 ClinVar 部分，未出现在 Open Targets 基因打分列表中，无法给出其关联得分。\n- C9orf72 的 ClinVar 记录中，证据包分别列出 1 条致病性、3 条可能良性（均未提供判定标准）与 1 条意义未明（单一提交者提供判定标准）的条目，另有 1 条意义未明记录标注为「not provided」；gnomAD 显示该基因在 ClinVar 共收录 61 条，其余记录的分类分布在证据包中未记录，故无法对该基因整体分类构成作概括。\n- 各基因的 ALS 亚型归属（家族性 vs 散发性）、外显率、人群频率与临床可操作性，证据包未记录。\n- 证据包未记录任何文献的研究设计、样本量、病例数或是否经独立验证，也未给出各基因在 ALS 患者中的变异频率对比，因此不能对基因间关联强弱作排序判断。\n- SQSTM1 所列四条记录均为意义未明分类，证据包未提供支持其致病性的其他证据类型。\n\n**方法**\n- Open Targets：以疾病「amyotrophic lateral sclerosis」（MONDO_0004976）与「familial amyotrophic lateral sclerosis」（MONDO_0005144）查询关联基因打分，并取 UBQLN2、TBK1 的逐条遗传关联/遗传文献证据（接口名与版本：证据包未记录）。\n- ClinVar：按基因 C9orf72、SQSTM1、CYLD、LOC109504728 取临床分类记录与关联疾病条目（接口细节：证据包未记录）。\n- gnomAD：取 C9orf72 的基因约束指标与 ClinVar 收录条目数（数据版本：证据包未记录）。\n- PubMed：检索 ALS 遗传学与 ALS 基因检测及咨询共识相关文献，取标题、期刊与年份（检索式与参数：证据包未记录）。",
+  "verification": {
+    "cited": [
+      "PMID 38967083",
+      "PMID 37691292",
+      "PMID 21857683",
+      "PMID 25803835",
+      "ENSG00000142168",
+      "ENSG00000120948",
+      "ENSG00000089280",
+      "ENSG00000188021",
+      "ENSG00000183735",
+      "ENSG00000161011",
+      "ENSG00000107290",
+      "ENSG00000003393",
+      "ENSG00000104133",
+      "ENSG00000165280",
+      "ENSG00000147894",
+      "MONDO_0007105",
+      "MONDO_0011183",
+      "MONDO_0004976",
+      "MONDO_0005144",
+      "VCV000031151",
+      "VCV002922972",
+      "VCV001903345",
+      "VCV000202213",
+      "VCV000847354",
+      "VCV003054781",
+      "VCV003045013",
+      "VCV003030356",
+      "VCV004991115"
+    ],
+    "unverified": [],
+    "verified_count": 28,
+    "coverage": 1.0,
+    "ledger_size": 104,
+    "ledger": [
+      {
+        "identifier": "VCV003054781",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV003054781\tC9orf72\tLikely benign\tno assertion criteria provided\tC9orf72-related disorder"
+      },
+      {
+        "identifier": "VCV003045013",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV003045013\tC9orf72\tLikely benign\tno assertion criteria provided\tC9orf72-related disorder"
+      },
+      {
+        "identifier": "VCV003030356",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV003030356\tC9orf72\tLikely benign\tno assertion criteria provided\tC9orf72-related disorder"
+      },
+      {
+        "identifier": "VCV004991115",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV004991115\tC9orf72\tUncertain significance\tcriteria provided, single submitter\tC9orf72-related disorder"
+      },
+      {
+        "identifier": "VCV004983095",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV004983095\tC9orf72\tLikely benign\tcriteria provided, single submitter\tC9orf72-related disorder"
+      },
+      {
+        "identifier": "VCV004980456",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV004980456\tC9orf72\tLikely benign\tcriteria provided, single submitter\tC9orf72-related disorder"
+      },
+      {
+        "identifier": "VCV000031151",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV000031151\tC9orf72\tPathogenic\tno assertion criteria provided\tFrontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105)"
+      },
+      {
+        "identifier": "VCV003898599",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV003898599\tC9orf72\tUncertain significance\tcriteria provided, single submitter\tnot provided"
+      },
+      {
+        "identifier": "VCV002659137",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV002659137\tC9orf72\tUncertain significance\tcriteria provided, single submitter\tnot provided"
+      },
+      {
+        "identifier": "VCV000385931",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV000385931\tC9orf72\tUncertain significance\tcriteria provided, single submitter\tnot provided"
+      },
+      {
+        "identifier": "MONDO_0007105",
+        "source": ".tmp/responses/clinvar-summary-C9orf72-1797100537620.txt",
+        "snippet": "VCV000031151\tC9orf72\tPathogenic\tno assertion criteria provided\tFrontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105)"
+      },
+      {
+        "identifier": "VCV002922972",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV002922972\tSQSTM1\tUncertain significance\tcriteria provided, single submitter\tPaget disease of bone 2, early-onset (MONDO_0011183); Frontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105)"
+      },
+      {
+        "identifier": "VCV001903345",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV001903345\tSQSTM1\tUncertain significance\tcriteria provided, single submitter\tPaget disease of bone 2, early-onset (MONDO_0011183); Frontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105)"
+      },
+      {
+        "identifier": "VCV000202213",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV000202213\tSQSTM1\tUncertain significance\tcriteria provided, multiple submitters, no conflicts\tPaget disease of bone 2, early-onset (MONDO_0011183); Frontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105); Frontotemporal dementia and/or amyotrophic lateral sclerosis 3 (MONDO_"
+      },
+      {
+        "identifier": "VCV000847354",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV000847354\tSQSTM1\tUncertain significance\tcriteria provided, multiple submitters, no conflicts\tFrontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105); Paget disease of bone 2, early-onset (MONDO_0011183); not provided"
+      },
+      {
+        "identifier": "VCV000183034",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV000183034\tLOC109504728\tPathogenic\tno assertion criteria provided\tFrontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105)"
+      },
+      {
+        "identifier": "VCV003580755",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV003580755\tCYLD\tUncertain significance\tcriteria provided, single submitter\tFamilial cylindromatosis (MONDO_0007565); Frontotemporal dementia and/or amyotrophic lateral sclerosis 8 (MONDO_0030872); Trichoepithelioma, multiple familial, 1 (MONDO_0042977); Brooke-Spiegler syndrome (MONDO_0011512)"
+      },
+      {
+        "identifier": "VCV003580754",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV003580754\tCYLD\tUncertain significance\tcriteria provided, single submitter\tFamilial cylindromatosis (MONDO_0007565); Frontotemporal dementia and/or amyotrophic lateral sclerosis 8 (MONDO_0030872); Trichoepithelioma, multiple familial, 1 (MONDO_0042977); Brooke-Spiegler syndrome (MONDO_0011512)"
+      },
+      {
+        "identifier": "VCV003580753",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV003580753\tCYLD\tUncertain significance\tcriteria provided, single submitter\tFamilial cylindromatosis (MONDO_0007565); Frontotemporal dementia and/or amyotrophic lateral sclerosis 8 (MONDO_0030872); Trichoepithelioma, multiple familial, 1 (MONDO_0042977); Brooke-Spiegler syndrome (MONDO_0011512)"
+      },
+      {
+        "identifier": "MONDO_0011183",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV002922972\tSQSTM1\tUncertain significance\tcriteria provided, single submitter\tPaget disease of bone 2, early-onset (MONDO_0011183); Frontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105)"
+      },
+      {
+        "identifier": "MONDO_0014640",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV000202213\tSQSTM1\tUncertain significance\tcriteria provided, multiple submitters, no conflicts\tPaget disease of bone 2, early-onset (MONDO_0011183); Frontotemporal dementia and/or amyotrophic lateral sclerosis 1 (MONDO_0007105); Frontotemporal dementia and/or amyotrophic lateral sclerosis 3 (MONDO_"
+      },
+      {
+        "identifier": "MONDO_0007565",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV003580755\tCYLD\tUncertain significance\tcriteria provided, single submitter\tFamilial cylindromatosis (MONDO_0007565); Frontotemporal dementia and/or amyotrophic lateral sclerosis 8 (MONDO_0030872); Trichoepithelioma, multiple familial, 1 (MONDO_0042977); Brooke-Spiegler syndrome (MONDO_0011512)"
+      },
+      {
+        "identifier": "MONDO_0030872",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV003580755\tCYLD\tUncertain significance\tcriteria provided, single submitter\tFamilial cylindromatosis (MONDO_0007565); Frontotemporal dementia and/or amyotrophic lateral sclerosis 8 (MONDO_0030872); Trichoepithelioma, multiple familial, 1 (MONDO_0042977); Brooke-Spiegler syndrome (MONDO_0011512)"
+      },
+      {
+        "identifier": "MONDO_0042977",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV003580755\tCYLD\tUncertain significance\tcriteria provided, single submitter\tFamilial cylindromatosis (MONDO_0007565); Frontotemporal dementia and/or amyotrophic lateral sclerosis 8 (MONDO_0030872); Trichoepithelioma, multiple familial, 1 (MONDO_0042977); Brooke-Spiegler syndrome (MONDO_0011512)"
+      },
+      {
+        "identifier": "MONDO_0011512",
+        "source": ".tmp/responses/clinvar-summary-Frontotemporal-dementia-and-or-amyotrophic-lateral-sclerosis-1797100540885.txt",
+        "snippet": "VCV003580755\tCYLD\tUncertain significance\tcriteria provided, single submitter\tFamilial cylindromatosis (MONDO_0007565); Frontotemporal dementia and/or amyotrophic lateral sclerosis 8 (MONDO_0030872); Trichoepithelioma, multiple familial, 1 (MONDO_0042977); Brooke-Spiegler syndrome (MONDO_0011512)"
+      },
+      {
+        "identifier": "ENSG00000147894",
+        "source": ".tmp/responses/gnomad-gene-C9orf72-1797100536231.txt",
+        "snippet": "C9orf72\tENSG00000147894\tpLI=2.1672668134008105e-13\tLOEUF=1.0963325809528697\tClinVar 变异 61 条"
+      },
+      {
+        "identifier": "ENSG00000142168",
+        "source": ".tmp/responses/ot-disease-targets-1797100516045.json",
+        "snippet": "\"id\": \"ENSG00000142168\","
+      },
+      {
+        "identifier": "ENSG00000120948",
+        "source": ".tmp/responses/ot-disease-targets-1797100516045.json",
+        "snippet": "\"id\": \"ENSG00000120948\","
+      },
+      {
+        "identifier": "ENSG00000089280",
+        "source": ".tmp/responses/ot-disease-targets-1797100516045.json",
+        "snippet": "\"id\": \"ENSG00000089280\","
+      },
+      {
+        "identifier": "ENSG00000188021",
+        "source": ".tmp/responses/ot-disease-targets-1797100516045.json",
+        "snippet": "\"id\": \"ENSG00000188021\","
+      },
+      {
+        "identifier": "ENSG00000183735",
+        "source": ".tmp/responses/ot-disease-targets-1797100516045.json",
+        "snippet": "\"id\": \"ENSG00000183735\","
+      },
+      {
+        "identifier": "ENSG00000161011",
+        "source": ".tmp/responses/ot-disease-targets-1797100516045.json",
+        "snippet": "\"id\": \"ENSG00000161011\","
+      },
+      {
+        "identifier": "MONDO_0004976",
+        "source": ".tmp/responses/ot-disease-targets-1797100516045.json",
+        "snippet": "\"id\": \"MONDO_0004976\","
+      },
+      {
+        "identifier": "ENSG00000107290",
+        "source": ".tmp/responses/ot-disease-targets-1797100534798.json",
+        "snippet": "\"id\": \"ENSG00000107290\","
+      },
+      {
+        "identifier": "ENSG00000003393",
+        "source": ".tmp/responses/ot-disease-targets-1797100534798.json",
+        "snippet": "\"id\": \"ENSG00000003393\","
+      },
+      {
+        "identifier": "ENSG00000104133",
+        "source": ".tmp/responses/ot-disease-targets-1797100534798.json",
+        "snippet": "\"id\": \"ENSG00000104133\","
+      },
+      {
+        "identifier": "ENSG00000165280",
+        "source": ".tmp/responses/ot-disease-targets-1797100534798.json",
+        "snippet": "\"id\": \"ENSG00000165280\","
+      },
+      {
+        "identifier": "MONDO_0005144",
+        "source": ".tmp/responses/ot-disease-targets-1797100534798.json",
+        "snippet": "\"id\": \"MONDO_0005144\","
+      },
+      {
+        "identifier": "ENSG00000214274",
+        "source": ".tmp/responses/ot-disease-targets-1797100538864.json",
+        "snippet": "\"id\": \"ENSG00000214274\","
+      },
+      {
+        "identifier": "ENSG00000127824",
+        "source": ".tmp/responses/ot-disease-targets-1797100538864.json",
+        "snippet": "\"id\": \"ENSG00000127824\","
+      },
+      {
+        "identifier": "ENSG00000204843",
+        "source": ".tmp/responses/ot-disease-targets-1797100538864.json",
+        "snippet": "\"id\": \"ENSG00000204843\","
+      },
+      {
+        "identifier": "PMID 39518916",
+        "source": ".tmp/responses/ot-evidence-1797100542924.txt",
+        "snippet": "literature\t来源=europepmc\tscore=0.1000\t年份=2024\tPMID: 39518916"
+      },
+      {
+        "identifier": "PMID 32848248",
+        "source": ".tmp/responses/ot-evidence-1797100542924.txt",
+        "snippet": "literature\t来源=europepmc\tscore=0.1000\t年份=2020\tPMID: 32848248"
+      },
+      {
+        "identifier": "PMID 35563476",
+        "source": ".tmp/responses/ot-evidence-1797100542924.txt",
+        "snippet": "literature\t来源=europepmc\tscore=0.0900\t年份=2022\tPMID: 35563476"
+      },
+      {
+        "identifier": "PMID 35916061",
+        "source": ".tmp/responses/ot-evidence-1797100542924.txt",
+        "snippet": "literature\t来源=europepmc\tscore=0.0800\t年份=2022\tPMID: 35916061"
+      },
+      {
+        "identifier": "PMID 21857683",
+        "source": ".tmp/responses/ot-evidence-1797100544783.txt",
+        "snippet": "genetic_literature\t来源=genomics_england\tscore=1.0000\t年份=None\tPMID: 21857683, 23541532"
+      },
+      {
+        "identifier": "PMID 23541532",
+        "source": ".tmp/responses/ot-evidence-1797100544783.txt",
+        "snippet": "genetic_literature\t来源=genomics_england\tscore=1.0000\t年份=None\tPMID: 21857683, 23541532"
+      },
+      {
+        "identifier": "PMID 25616961",
+        "source": ".tmp/responses/ot-evidence-1797100544783.txt",
+        "snippet": "genetic_literature\t来源=uniprot_literature\tscore=1.0000\t年份=None\tPMID: 21857683, 25616961, 24215460, 22560112, 22892309, 22717235"
+      },
+      {
+        "identifier": "PMID 24215460",
+        "source": ".tmp/responses/ot-evidence-1797100544783.txt",
+        "snippet": "genetic_literature\t来源=uniprot_literature\tscore=1.0000\t年份=None\tPMID: 21857683, 25616961, 24215460, 22560112, 22892309, 22717235"
+      },
+      {
+        "identifier": "PMID 22560112",
+        "source": ".tmp/responses/ot-evidence-1797100544783.txt",
+        "snippet": "genetic_literature\t来源=uniprot_literature\tscore=1.0000\t年份=None\tPMID: 21857683, 25616961, 24215460, 22560112, 22892309, 22717235"
+      },
+      {
+        "identifier": "PMID 22892309",
+        "source": ".tmp/responses/ot-evidence-1797100544783.txt",
+        "snippet": "genetic_literature\t来源=uniprot_literature\tscore=1.0000\t年份=None\tPMID: 21857683, 25616961, 24215460, 22560112, 22892309, 22717235"
+      },
+      {
+        "identifier": "PMID 22717235",
+        "source": ".tmp/responses/ot-evidence-1797100544783.txt",
+        "snippet": "genetic_literature\t来源=uniprot_literature\tscore=1.0000\t年份=None\tPMID: 21857683, 25616961, 24215460, 22560112, 22892309, 22717235"
+      },
+      {
+        "identifier": "PMID 25803835",
+        "source": ".tmp/responses/ot-evidence-1797100545534.txt",
+        "snippet": "genetic_association\t来源=uniprot_variants\tscore=1.0000\t年份=None\tPMID: 25803835"
+      },
+      {
+        "identifier": "PMID 25943890",
+        "source": ".tmp/responses/ot-evidence-1797100545534.txt",
+        "snippet": "genetic_association\t来源=uniprot_variants\tscore=1.0000\t年份=None\tPMID: 25803835, 25943890"
+      },
+      {
+        "identifier": "PMID 21447600",
+        "source": ".tmp/responses/ot-evidence-1797100545534.txt",
+        "snippet": "genetic_association\t来源=uniprot_variants\tscore=1.0000\t年份=None\tPMID: 21447600, 25943890"
+      },
+      {
+        "identifier": "MONDO_0017593",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0017593\","
+      },
+      {
+        "identifier": "MONDO_0008780",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0008780\","
+      },
+      {
+        "identifier": "MONDO_0011223",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0011223\","
+      },
+      {
+        "identifier": "MONDO_0011196",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0011196\","
+      },
+      {
+        "identifier": "MONDO_0018155",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0018155\","
+      },
+      {
+        "identifier": "MONDO_0010459",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0010459\","
+      },
+      {
+        "identifier": "MONDO_0014181",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0014181\","
+      },
+      {
+        "identifier": "MONDO_0012077",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0012077\","
+      },
+      {
+        "identifier": "MONDO_0013891",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0013891\","
+      },
+      {
+        "identifier": "MONDO_0011951",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0011951\","
+      },
+      {
+        "identifier": "MONDO_0005145",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0005145\","
+      },
+      {
+        "identifier": "MONDO_0014531",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0014531\","
+      },
+      {
+        "identifier": "MONDO_0012945",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0012945\","
+      },
+      {
+        "identifier": "MONDO_0013501",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0013501\","
+      },
+      {
+        "identifier": "MONDO_0011663",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0011663\","
+      },
+      {
+        "identifier": "MONDO_0014641",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0014641\","
+      },
+      {
+        "identifier": "EFO_0022918",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"EFO_0022918\","
+      },
+      {
+        "identifier": "MONDO_0007104",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0007104\","
+      },
+      {
+        "identifier": "MONDO_0030923",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0030923\","
+      },
+      {
+        "identifier": "MONDO_0859529",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0859529\","
+      },
+      {
+        "identifier": "MONDO_0957538",
+        "source": ".tmp/responses/ot-search-disease-1797100515373.json",
+        "snippet": "\"id\": \"MONDO_0957538\","
+      },
+      {
+        "identifier": "MONDO_0017161",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"MONDO_0017161\","
+      },
+      {
+        "identifier": "HP_0007367",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"HP_0007367\","
+      },
+      {
+        "identifier": "HP_0007373",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"HP_0007373\","
+      },
+      {
+        "identifier": "Orphanet_169355",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"Orphanet_169355\","
+      },
+      {
+        "identifier": "MONDO_0002459",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"MONDO_0002459\","
+      },
+      {
+        "identifier": "MONDO_0017979",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"MONDO_0017979\","
+      },
+      {
+        "identifier": "MONDO_0017276",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"MONDO_0017276\","
+      },
+      {
+        "identifier": "HP_0001272",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"HP_0001272\","
+      },
+      {
+        "identifier": "HP_0000657",
+        "source": ".tmp/responses/ot-search-disease-1797100534191.json",
+        "snippet": "\"id\": \"HP_0000657\","
+      },
+      {
+        "identifier": "ENSG00000161010",
+        "source": ".tmp/responses/ot-search-target-1797100539450.json",
+        "snippet": "\"id\": \"ENSG00000161010\","
+      },
+      {
+        "identifier": "ENSG00000285103",
+        "source": ".tmp/responses/ot-search-target-1797100539450.json",
+        "snippet": "\"id\": \"ENSG00000285103\","
+      },
+      {
+        "identifier": "HP_0000924",
+        "source": ".tmp/responses/ot-target-diseases-1797100540058.json",
+        "snippet": "\"id\": \"HP_0000924\","
+      },
+      {
+        "identifier": "EFO_0004319",
+        "source": ".tmp/responses/ot-target-diseases-1797100540058.json",
+        "snippet": "\"id\": \"EFO_0004319\","
+      },
+      {
+        "identifier": "MONDO_0018425",
+        "source": ".tmp/responses/ot-target-diseases-1797100540058.json",
+        "snippet": "\"id\": \"MONDO_0018425\","
+      },
+      {
+        "identifier": "PMID 34879411",
+        "source": ".tmp/responses/pubmed-esummary-1797100516045.txt",
+        "snippet": "PMID 34879411\t2021 Dec\tDtsch Med Wochenschr\t[Amyotrophic lateral sclerosis (ALS) - diagnosis, course of disease and treatment options]."
+      },
+      {
+        "identifier": "PMID 38967083",
+        "source": ".tmp/responses/pubmed-esummary-1797100516045.txt",
+        "snippet": "PMID 38967083\t2024 Oct 1\tCurr Opin Neurol\tThe genetics of amyotrophic lateral sclerosis."
+      },
+      {
+        "identifier": "PMID 32931756",
+        "source": ".tmp/responses/pubmed-esummary-1797100516045.txt",
+        "snippet": "PMID 32931756\t2020 Dec 9\tNeuron\tALS Genetics: Gains, Losses, and Implications for Future Therapies."
+      },
+      {
+        "identifier": "PMID 28057713",
+        "source": ".tmp/responses/pubmed-esummary-1797100516045.txt",
+        "snippet": "PMID 28057713\t2017 Jul\tJ Neurol Neurosurg Psychiatry\tGenetic epidemiology of amyotrophic lateral sclerosis: a systematic review and meta-analysis."
+      },
+      {
+        "identifier": "PMID 37691292",
+        "source": ".tmp/responses/pubmed-esummary-1797100516045.txt",
+        "snippet": "PMID 37691292\t2023 Nov\tAnn Clin Transl Neurol\tEvidence-based consensus guidelines for ALS genetic testing and counseling."
+      },
+      {
+        "identifier": "PMID 34544842",
+        "source": ".tmp/responses/pubmed-esummary-1797100516045.txt",
+        "snippet": "PMID 34544842\t2022 Sep\tJ Med Genet\tRole of genetics in amyotrophic lateral sclerosis: a large cohort study in Chinese mainland population."
+      },
+      {
+        "identifier": "PMID 41043426",
+        "source": ".tmp/responses/pubmed-esummary-1797100516045.txt",
+        "snippet": "PMID 41043426\t2025 Oct 14\tStem Cell Reports\tIntegrated profiling of iPSC-derived motor neurons carrying C9orf72, FUS, TARDBP, or SOD1 mutations."
+      },
+      {
+        "identifier": "PMID 33477509",
+        "source": ".tmp/responses/pubmed-esummary-1797100516045.txt",
+        "snippet": "PMID 33477509\t2021 Jan 18\tInt J Mol Sci\tAmyotrophic Lateral Sclerosis Genes in Drosophila melanogaster."
+      },
+      {
+        "identifier": "PMID 39986312",
+        "source": ".tmp/responses/pubmed-esummary-1797100523196.txt",
+        "snippet": "PMID 39986312\t2025 Mar\tLancet Neurol\tAmyotrophic lateral sclerosis caused by hexanucleotide repeat expansions in C9orf72: from genetics to therapeutics."
+      },
+      {
+        "identifier": "PMID 25577942",
+        "source": ".tmp/responses/pubmed-esummary-1797100523196.txt",
+        "snippet": "PMID 25577942\t1993\t\tC9orf72 Frontotemporal Dementia and/or Amyotrophic Lateral Sclerosis."
+      },
+      {
+        "identifier": "PMID 26032484",
+        "source": ".tmp/responses/pubmed-esummary-1797100523196.txt",
+        "snippet": "PMID 26032484\t2015 Jun-Jul\tRev Neurol (Paris)\tFrontotemporal lobar dementia and amyotrophic lateral sclerosis associated with c9orf72 expansion."
+      },
+      {
+        "identifier": "PMID 39315390",
+        "source": ".tmp/responses/pubmed-esummary-1797100523196.txt",
+        "snippet": "PMID 39315390\t2024\tBMJ Neurol Open\tPersonalised penetrance estimation for C9orf72-related amyotrophic lateral sclerosis and frontotemporal dementia."
+      },
+      {
+        "identifier": "PMID 40682810",
+        "source": ".tmp/responses/pubmed-esummary-1797100523196.txt",
+        "snippet": "PMID 40682810\t2025 Nov 4\tBrain\tNeurodegenerative disease in C9orf72 repeat expansion carriers: population risk and effect of UNC13A."
+      },
+      {
+        "identifier": "PMID 28522837",
+        "source": ".tmp/responses/pubmed-esummary-1797100523196.txt",
+        "snippet": "PMID 28522837\t2017 May 18\tSci Rep\tAge-related penetrance of the C9orf72 repeat expansion."
+      }
+    ],
+    "citation_error": "",
+    "citation_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ]
+  },
+  "passed": true,
+  "reason": "ok",
+  "classification": "none",
+  "turns": 5,
+  "elapsed_sec": 126.26,
+  "usage": {
+    "prompt_tokens": 23661,
+    "completion_tokens": 7276,
+    "total_tokens": 30937
+  },
+  "tool_path": {
+    "tools": [
+      "read",
+      "subagent",
+      "subagent",
+      "subagent",
+      "subagent"
+    ],
+    "mcp_tools": [],
+    "skill_commands": []
+  },
+  "mcp_status": [],
+  "runner": "pipeline",
+  "route": {
+    "name": "evidence",
+    "source": "jev",
+    "prompt_case": "jev_ok"
+  },
+  "decision": {
+    "level": "human_review",
+    "reasons": [
+      "critic 标出阻断问题：核心基因列表有证据支持，答案也说明了主要证据缺口，未提出因果机制或个人诊疗建议，但须依据现有证据纠正 C9orf72 记录计数并补充遗漏的相关记录。"
+    ],
+    "checks": {
+      "unverified": 0,
+      "cited": 28,
+      "verified_count": 28,
+      "evidence": 46,
+      "sources": 4,
+      "gaps": 3,
+      "external": 4,
+      "digest_truncated": false,
+      "citation_error": "",
+      "critic": "revise",
+      "route": "evidence",
+      "source": "jev",
+      "prompt_case": "jev_ok",
+      "boundary": "",
+      "jev_status": "ok"
+    }
+  },
+  "critic": {
+    "model": "codex/gpt-6.2-sol",
+    "status": "ok",
+    "verdict": "revise",
+    "blocking": true,
+    "issues": [
+      "C9orf72 的 ClinVar 记录汇总与证据包 [29]–[38] 不符。证据包共列出 1 条致病性、5 条可能良性和 4 条意义未明记录。5 条可能良性记录中有 3 条未提供判定标准，4 条意义未明记录中有 3 条的疾病字段为「not provided」。"
+    ],
+    "missing": [
+      "遗漏 LOC109504728 的 ClinVar 致病性记录 VCV000183034，对应「额颞叶痴呆和/或肌萎缩侧索硬化 1」，未提供判定标准。应补充这条变异级证据，并说明其局限。",
+      "应区分 SQSTM1 的 Open Targets 基因–疾病关联证据与四条 ClinVar 意义未明变异的致病性证据。"
+    ],
+    "reason": "核心基因列表有证据支持，答案也说明了主要证据缺口，未提出因果机制或个人诊疗建议，但须依据现有证据纠正 C9orf72 记录计数并补充遗漏的相关记录。"
+  },
+  "subagents": [
+    {
+      "kind": "association",
+      "mode": "react",
+      "fallback_reason": "",
+      "status": "ok",
+      "items": 6,
+      "ms": 5886
+    },
+    {
+      "kind": "literature",
+      "mode": "fallback",
+      "fallback_reason": "轮次预算耗尽",
+      "status": "ok",
+      "items": 5,
+      "ms": 2783
+    },
+    {
+      "kind": "genetics",
+      "mode": "react",
+      "fallback_reason": "",
+      "status": "ok",
+      "items": 19,
+      "ms": 10815
+    },
+    {
+      "kind": "association",
+      "mode": "fallback",
+      "fallback_reason": "轮次预算耗尽",
+      "status": "ok",
+      "items": 18,
+      "ms": 2610
+    }
+  ],
+  "stop_reason": "sufficient",
+  "request_id": "20261213-8acf47",
+  "audit_path": "/mnt/c/ZYS/Project/simple-agent/.mainlines/main/.tmp/audit/20261213/20261213-8acf47.json",
+  "first_error": "none",
+  "error": "",
+  "calls": 5,
+  "subagent_steps": 12,
+  "timings": {
+    "route_ms": 358,
+    "gather_ms": 50077,
+    "orchestrator_rounds": 3,
+    "orchestrator_calls": 5,
+    "answer_ms": 46701,
+    "verify_ms": 4078,
+    "critic_ms": 22403,
+    "total_ms": 123623
+  },
+  "jev": {
+    "status": "ok",
+    "verdict": "research",
+    "attempts": 1,
+    "probability": 0.02,
+    "reason": "Jev 个人诊疗概率 0.02"
+  }
+}

@@ -423,14 +423,19 @@ _BLOCK_RENDERERS = {
 
 
 def truncate_middle(text: str, budget: int = MODEL_TEXT_BUDGET) -> tuple[str, str | None]:
-    """模型可见文本超预算时挖掉中段，保留首尾各一半，并写明截掉多少与总行数。"""
-    if len(text.encode()) <= budget:
+    """模型可见文本超预算时挖掉中段，保留首尾各一半，并写明截掉多少与总行数。
+
+    预算按 UTF-8 字节算，切点也切在字节上；多字节字符被切开时丢掉残片，不产出 U+FFFD。
+    """
+    encoded = text.encode()
+    if len(encoded) <= budget:
         return text, None
     half = budget // 2
-    head, tail = text[:half], text[-half:]
-    removed = len(text) - len(head) - len(tail)
+    head = encoded[:half].decode("utf-8", errors="ignore")
+    tail = encoded[-half:].decode("utf-8", errors="ignore")
+    removed = len(encoded) - len(head.encode()) - len(tail.encode())
     lines = text.count("\n") + 1
-    marker = f"\n\n…[中段截掉 {removed} 字符；原文共 {len(text)} 字符、{lines} 行]…\n\n"
+    marker = f"\n\n…[中段截掉约 {removed} 字节；原文共 {len(encoded)} 字节、{lines} 行]…\n\n"
     return head + marker + tail, marker
 
 
