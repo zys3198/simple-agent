@@ -28,7 +28,8 @@ def truncate_tail(text: str, max_lines: int = DEFAULT_MAX_LINES, max_bytes: int 
         truncated = True
     out = "\n".join(lines)
     if len(out.encode()) > max_bytes:
-        out = out.encode()[-max_bytes:].decode(errors="replace")
+        # 从末尾切字节可能切在多字节字符中间；丢掉残片，避免把 U+FFFD 喂给模型
+        out = out.encode()[-max_bytes:].decode("utf-8", errors="ignore")
         truncated = True
     return out, truncated
 
@@ -41,7 +42,8 @@ def truncate_head(text: str, max_lines: int = DEFAULT_MAX_LINES, max_bytes: int 
         truncated = True
     out = "\n".join(lines)
     if len(out.encode()) > max_bytes:
-        out = out.encode()[:max_bytes].decode(errors="replace")
+        # 切在 max_bytes 处的多字节字符只剩半个，丢掉残片而不是替换成 U+FFFD
+        out = out.encode()[:max_bytes].decode("utf-8", errors="ignore")
         truncated = True
     return out, truncated
 

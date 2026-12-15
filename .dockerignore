@@ -1,0 +1,10 @@
+.git
+.gitignore
+.tmp
+web/node_modules
+web/dist
+**/__pycache__
+*.pyc
+.ruff_cache
+启动.cmd
+停止.cmd

@@ -24,6 +24,9 @@ ID_PATTERNS = {
     "PMID": re.compile(r"PMID[:\s]*(\d{7,8}(?:[,\s]+\d{7,8})*)"),
     "Ensembl": re.compile(r"(ENSG\d{11})"),
     "OpenTargets": re.compile(r"\b((?:MONDO|EFO|Orphanet|HP)_?\d{4,7})\b"),
+    # gnomAD 变异查询与 ClinVar 输出里的两类编号；首尾用非字母数字锁住，避免吃掉更长编号的一部分
+    "rsID": re.compile(r"(?<![A-Za-z0-9])(rs\d{3,})(?![0-9])", re.IGNORECASE),
+    "ClinVar": re.compile(r"(?<![A-Za-z0-9])(VCV\d+)(?![0-9])", re.IGNORECASE),
 }
 
 
@@ -31,6 +34,10 @@ def _identifiers_in(match: re.Match, label: str) -> list[str]:
     """从一处命中里拆出全部标识符；PMID 是逗号列表，其余是一个。"""
     if label == "PMID":
         return [f"PMID {raw}" for raw in re.findall(r"\d{7,8}", match.group(0))]
+    if label == "rsID":
+        return [match.group(0).lower()]
+    if label == "ClinVar":
+        return [match.group(0).upper()]
     return [match.group(0)]
 
 

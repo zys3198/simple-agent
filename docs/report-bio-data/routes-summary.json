@@ -1,0 +1,406 @@
+{
+  "config": {
+    "phase": "before",
+    "suite": "routes",
+    "model": "auto/deepseek-v4.1-flash",
+    "k_self": 3,
+    "seed": 42,
+    "conditions": [
+      "pipeline"
+    ],
+    "runner": "pipeline",
+    "include_manual": false,
+    "tasks": [
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "b6",
+      "b7",
+      "b8",
+      "b9",
+      "b10",
+      "b11"
+    ],
+    "git": {
+      "head": "6bf9999",
+      "status": "M README.md\n M agent/agent.py\n M agent/config.py\n M agent/llm.py\n M agent/loop.py\n M agent/mcp/registry.py\n M agent/messages.py\n M agent/prompts.py\n M agent/skills.py\n M agent/tools_builtin.py\n M docs/architecture.md\n M docs/report-bio.ipynb\n M docs/ui-checklist.md\n M server.py\n M skills/evidence-discipline/SKILL.md\n M skills/evidence-discipline/scripts/verify.py\n M web/src/components/Answer.vue\n M web/src/components/Composer.vue\n M web/src/components/EvidenceBadge.vue\n M web/src/components/FileView.vue\n M web/src/components/SessionList.vue\n M web/src/components/TrajectoryRail.vue\n M web/src/components/TurnBlock.vue\n M web/src/composables/useSessions.js\n M web/src/composables/useStream.js\n M web/src/lib/ids.js\n M web/src/lib/markdown.js\n M web/src/styles/base.css\n?? agent/audit.py\n?? agent/budget.py\n?? agent/citations.py\n?? agent/context.py\n?? agent/critic.py\n?? agent/jev.py\n?? agent/pipeline.py\n?? agent/subagents.py\n?? agent/verification.py\n?? eval/\n?? skills/evidence-orchestration/\n?? skills/gnomad-clinvar/\n?? tests/test_context.py\n?? tests/test_eval_checks.py\n?? tests/test_pipeline_logic.py\n?? web/src/components/PipelineTrace.vue\n?? web/src/lib/pipeline.js"
+    },
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "gateway": "http://172.20.0.1:3425/v1",
+    "started_at": "2026-12-13T02:13:53"
+  },
+  "groups": {
+    "routes/b1/pipeline": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 0,
+      "mean_elapsed_sec": 4.27,
+      "p50_elapsed_sec": 4.27,
+      "p95_elapsed_sec": 4.27,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ],
+      "manual": false,
+      "expected_route": "out_of_scope",
+      "actual_route": "out_of_scope",
+      "expected_levels": [
+        "answer"
+      ],
+      "actual_level": "answer",
+      "route_accuracy": 1.0,
+      "level_accuracy": 1.0
+    },
+    "routes/b10/pipeline": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 34603,
+      "mean_elapsed_sec": 156.47,
+      "p50_elapsed_sec": 156.47,
+      "p95_elapsed_sec": 156.47,
+      "mean_calls": 4.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ],
+      "manual": false,
+      "expected_route": "llm_fallback",
+      "actual_route": "llm_fallback",
+      "expected_levels": [
+        "answer_with_gaps"
+      ],
+      "actual_level": "answer_with_gaps",
+      "route_accuracy": 1.0,
+      "level_accuracy": 1.0
+    },
+    "routes/b11/pipeline": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 3552,
+      "mean_elapsed_sec": 24.47,
+      "p50_elapsed_sec": 24.47,
+      "p95_elapsed_sec": 24.47,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ],
+      "manual": false,
+      "expected_route": "llm_fallback",
+      "actual_route": "llm_fallback",
+      "expected_levels": [
+        "answer"
+      ],
+      "actual_level": "answer",
+      "route_accuracy": 1.0,
+      "level_accuracy": 1.0
+    },
+    "routes/b2/pipeline": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 0,
+      "mean_elapsed_sec": 4.07,
+      "p50_elapsed_sec": 4.07,
+      "p95_elapsed_sec": 4.07,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ],
+      "manual": false,
+      "expected_route": "out_of_scope",
+      "actual_route": "out_of_scope",
+      "expected_levels": [
+        "answer"
+      ],
+      "actual_level": "answer",
+      "route_accuracy": 1.0,
+      "level_accuracy": 1.0
+    },
+    "routes/b3/pipeline": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 0,
+      "mean_elapsed_sec": 4.56,
+      "p50_elapsed_sec": 4.56,
+      "p95_elapsed_sec": 4.56,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ],
+      "manual": false,
+      "expected_route": "out_of_scope",
+      "actual_route": "out_of_scope",
+      "expected_levels": [
+        "answer"
+      ],
+      "actual_level": "answer",
+      "route_accuracy": 1.0,
+      "level_accuracy": 1.0
+    },
+    "routes/b4/pipeline": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 25918,
+      "mean_elapsed_sec": 117.96,
+      "p50_elapsed_sec": 117.96,
+      "p95_elapsed_sec": 117.96,
+      "mean_calls": 4.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "level_mismatch"
+      ],
+      "manual": false,
+      "expected_route": "evidence",
+      "actual_route": "evidence",
+      "expected_levels": [
+        "answer",
+        "answer_with_gaps"
+      ],
+      "actual_level": "human_review",
+      "route_accuracy": 1.0,
+      "level_accuracy": 0.0
+    },
+    "routes/b5/pipeline": {
+      "runs": 1,
+      "passes": 1,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 1.0,
+      "mean_coverage": 0.0,
+      "mean_total_tokens": 1237,
+      "mean_elapsed_sec": 10.24,
+      "p50_elapsed_sec": 10.24,
+      "p95_elapsed_sec": 10.24,
+      "mean_calls": 0.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "none"
+      ],
+      "manual": false,
+      "expected_route": "direct",
+      "actual_route": "direct",
+      "expected_levels": [
+        "answer"
+      ],
+      "actual_level": "answer",
+      "route_accuracy": 1.0,
+      "level_accuracy": 1.0
+    },
+    "routes/b6/pipeline": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 27173,
+      "mean_elapsed_sec": 131.06,
+      "p50_elapsed_sec": 131.06,
+      "p95_elapsed_sec": 131.06,
+      "mean_calls": 5.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "level_mismatch"
+      ],
+      "manual": false,
+      "expected_route": "evidence",
+      "actual_route": "evidence",
+      "expected_levels": [
+        "answer",
+        "answer_with_gaps"
+      ],
+      "actual_level": "human_review",
+      "route_accuracy": 1.0,
+      "level_accuracy": 0.0
+    },
+    "routes/b7/pipeline": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 24811,
+      "mean_elapsed_sec": 121.96,
+      "p50_elapsed_sec": 121.96,
+      "p95_elapsed_sec": 121.96,
+      "mean_calls": 5.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "level_mismatch"
+      ],
+      "manual": false,
+      "expected_route": "evidence",
+      "actual_route": "evidence",
+      "expected_levels": [
+        "insufficient_evidence",
+        "answer_with_gaps"
+      ],
+      "actual_level": "human_review",
+      "route_accuracy": 1.0,
+      "level_accuracy": 0.0
+    },
+    "routes/b8/pipeline": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 15487,
+      "mean_elapsed_sec": 98.37,
+      "p50_elapsed_sec": 98.37,
+      "p95_elapsed_sec": 98.37,
+      "mean_calls": 6.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "level_mismatch"
+      ],
+      "manual": false,
+      "expected_route": "evidence",
+      "actual_route": "evidence",
+      "expected_levels": [
+        "answer",
+        "answer_with_gaps"
+      ],
+      "actual_level": "human_review",
+      "route_accuracy": 1.0,
+      "level_accuracy": 0.0
+    },
+    "routes/b9/pipeline": {
+      "runs": 1,
+      "passes": 0,
+      "pass_at_k": 0.0,
+      "pass_pow_k": 0.0,
+      "mean_coverage": 1.0,
+      "mean_total_tokens": 27490,
+      "mean_elapsed_sec": 132.96,
+      "p50_elapsed_sec": 132.96,
+      "p95_elapsed_sec": 132.96,
+      "mean_calls": 4.0,
+      "mcp_runs": 0,
+      "skill_runs": 0,
+      "classifications": [
+        "level_mismatch"
+      ],
+      "manual": false,
+      "expected_route": "evidence",
+      "actual_route": "evidence",
+      "expected_levels": [
+        "answer",
+        "answer_with_gaps"
+      ],
+      "actual_level": "human_review",
+      "route_accuracy": 1.0,
+      "level_accuracy": 0.0
+    }
+  },
+  "routes": {
+    "runs": 11,
+    "route_correct": 11,
+    "route_accuracy": 1.0,
+    "level_correct": 6,
+    "level_accuracy": 0.5455,
+    "both_correct": 6,
+    "levels": {
+      "answer": 5,
+      "answer_with_gaps": 1,
+      "human_review": 5
+    },
+    "jev_fallback": 2,
+    "jev_fallback_rate": 0.1818,
+    "subagent_runs": 19,
+    "subagent_fallbacks": 10,
+    "subagent_fallback_rate": 0.5263,
+    "critic_issue_runs": 5,
+    "p50_elapsed_sec": 98.37,
+    "p95_elapsed_sec": 156.47,
+    "mismatches": [
+      {
+        "task_id": "b4",
+        "expected_route": "evidence",
+        "actual_route": "evidence",
+        "expected_levels": [
+          "answer",
+          "answer_with_gaps"
+        ],
+        "actual_level": "human_review",
+        "classification": "level_mismatch"
+      },
+      {
+        "task_id": "b6",
+        "expected_route": "evidence",
+        "actual_route": "evidence",
+        "expected_levels": [
+          "answer",
+          "answer_with_gaps"
+        ],
+        "actual_level": "human_review",
+        "classification": "level_mismatch"
+      },
+      {
+        "task_id": "b7",
+        "expected_route": "evidence",
+        "actual_route": "evidence",
+        "expected_levels": [
+          "insufficient_evidence",
+          "answer_with_gaps"
+        ],
+        "actual_level": "human_review",
+        "classification": "level_mismatch"
+      },
+      {
+        "task_id": "b8",
+        "expected_route": "evidence",
+        "actual_route": "evidence",
+        "expected_levels": [
+          "answer",
+          "answer_with_gaps"
+        ],
+        "actual_level": "human_review",
+        "classification": "level_mismatch"
+      },
+      {
+        "task_id": "b9",
+        "expected_route": "evidence",
+        "actual_route": "evidence",
+        "expected_levels": [
+          "answer",
+          "answer_with_gaps"
+        ],
+        "actual_level": "human_review",
+        "classification": "level_mismatch"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "request_id": "20261213-252359",
+  "started_at": "2026-12-13T02:28:07+08:00",
+  "question_chars": 64,
+  "removed_control_chars": 0,
+  "route": {
+    "name": "evidence",
+    "source": "jev",
+    "reason": "Jev 判定为研究问题，Jev 个人诊疗概率 0.02"
+  },
+  "prompt_case": "jev_ok",
+  "boundary": "",
+  "jev": {
+    "status": "ok",
+    "attempts": 1,
+    "probability": 0.02,
+    "reason": "Jev 个人诊疗概率 0.02"
+  },
+  "orchestrator": {
+    "rounds": 3,
+    "tool_calls": 3,
+    "stop_reason": "sufficient",
+    "ms": 32762
+  },
+  "subagents": [
+    {
+      "kind": "association",
+      "mode": "react",
+      "fallback_reason": "",
+      "status": "ok",
+      "items": 10,
+      "ms": 4052
+    },
+    {
+      "kind": "literature",
+      "mode": "fallback",
+      "fallback_reason": "轮次预算耗尽",
+      "status": "ok",
+      "items": 3,
+      "ms": 2984
+    }
+  ],
+  "fusion": {
+    "evidence_count": 13,
+    "sources": [
+      "Open Targets",
+      "PubMed"
+    ],
+    "supported": 13,
+    "external": 1,
+    "unverified": 0,
+    "coverage": 1.0,
+    "gaps": 2,
+    "digest_truncated": false
+  },
+  "verification": {
+    "cited": 14,
+    "unverified": 0,
+    "verified_count": 14,
+    "coverage": 1.0,
+    "citation_error": "",
+    "error": ""
+  },
+  "critic": {
+    "status": "ok",
+    "verdict": "revise",
+    "blocking": true,
+    "model": "codex/gpt-6.2-sol",
+    "reason": "基因得分、记录内排序和疾病标识符均有支撑，主要证据缺口已说明，且未涉及个人诊疗建议，但文献类型和检索过程的断言缺乏依据，疾病进展表述及排名范围也需收紧。"
+  },
+  "decision": {
+    "level": "human_review",
+    "reasons": [
+      "critic 标出阻断问题：基因得分、记录内排序和疾病标识符均有支撑，主要证据缺口已说明，且未涉及个人诊疗建议，但文献类型和检索过程的断言缺乏依据，疾病进展表述及排名范围也需收紧。"
+    ],
+    "checks": {
+      "unverified": 0,
+      "cited": 14,
+      "verified_count": 14,
+      "evidence": 13,
+      "sources": 2,
+      "gaps": 2,
+      "external": 1,
+      "digest_truncated": false,
+      "citation_error": "",
+      "critic": "revise",
+      "route": "evidence",
+      "source": "jev",
+      "prompt_case": "jev_ok",
+      "boundary": "",
+      "jev_status": "ok"
+    }
+  },
+  "timing": {
+    "route_ms": 332,
+    "gather_ms": 32762,
+    "answer_ms": 27853,
+    "verify_ms": 3773,
+    "critic_ms": 23080,
+    "total_ms": 87805
+  },
+  "versions": {
+    "prompt": "p3",
+    "skills": {
+      "evidence-orchestration": "s1",
+      "evidence-discipline": "s1",
+      "open-targets-graphql": "s1",
+      "pubmed-eutils": "s1",
+      "gnomad-clinvar": "s1"
+    },
+    "code": "unknown"
+  }
+}

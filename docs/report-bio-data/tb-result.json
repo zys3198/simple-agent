@@ -1,0 +1,308 @@
+{
+  "suite": "self",
+  "task_id": "tb",
+  "condition": "tools-on",
+  "index": 1,
+  "model": "auto/deepseek-v4.1-flash",
+  "question": "What are the major biomarkers for tuberculosis?",
+  "answer": "**结论**\n- 这 6 条记录能支持的候选标志物类别仅限：宿主血液转录组标志物（全血转录签名、单基因转录本、宿主反应基因签名），以及在 HIV 感染者中检测的病原体靶标尿 LAM；据此不足以确定结核病的“主要”标志物，也无法建立临床优先级 [1][2][3][4][5][6]\n- 宿主血液转录组标志物是 HIV 感染者结核病诊断的研究对象，但现有记录只是一份系统评价方案，不含结果数据 [1]\n- 精简全血转录签名被作为“早期结核（incipient tuberculosis）”的研究对象，采用系统评价与患者层面合并分析进行评价；题名未给出该评价的结果方向 [2]\n- 单基因转录本被作为亚临床结核的研究对象，采用个体参与者数据（IPD）meta 分析进行评价；题名未给出结果方向 [3]\n- 在越南队列中，血液转录签名被作为区分早期结核病与潜伏结核感染及未感染者的研究对象；题名未给出该签名表现的数据 [4]\n- 16 个宿主反应基因签名被纳入结核病诊断的系统比较，说明转录签名类候选标志物存在多种并行方案 [5]\n- 在 HIV 感染者中，尿 LAM（检测靶标）与 Xpert MTB/RIF（核酸检测方法）作为结核病检测手段被直接比较；这里须区分标志物与检测方法，Xpert MTB/RIF 与 IGRA 属检测方法而非生物标志物 [6]\n\n**证据**\n[1] PubMed | Host blood transcriptomic biomarkers of tuberculosis disease in people living with HIV: a systematic review protocol（PMID 34353800） | BMJ Open, 2021 Aug 5;11(8):e048623\n[2] PubMed | Concise whole blood transcriptional signatures for incipient tuberculosis: a systematic review and patient-level pooled meta-analysis（PMID 31958400） | Lancet Respir Med, 2020 Apr;8(4):395-406\n[3] PubMed | Single-gene transcripts for subclinical tuberculosis: an individual participant data meta-analysis（PMID 41046860） | Lancet Microbe, 2025 Nov\n[4] PubMed | A transcriptional blood signature distinguishes early tuberculosis disease from latent tuberculosis infection and uninfected individuals in a Vietnamese cohort（PMID 32330522） | J Infect, 2020 Jul\n[5] PubMed | Host-response-based gene signatures for tuberculosis diagnosis: A systematic comparison of 16 signatures（PMID 31013272） | PLoS Med, 2019 Apr\n[6] PubMed | Comparative performance of urinary lipoarabinomannan assays and Xpert MTB/RIF in HIV-infected individuals（PMID 24637544） | AIDS, 2014 Jun 1;28(9):1307-14\n\n**缺口**\n- 证据包未记录任何标志物的敏感性、特异性、AUC 等定量表现，因此无法回答“主要标志物”是哪些，也无法对不同类别或不同签名做表现排序。\n- 证据包未记录各研究的样本量、队列规模、是否经过独立验证、结果方向与效应量；除 [4] 标注越南队列、[1][6] 标注 HIV 感染者外，研究对象以外的人群与设计细节均不可据题名推断。\n- 证据包未给出候选标志物类别的完整清单，也未记录 CRP、IP-10、干扰素-γ 释放试验（IGRA）、细胞因子等蛋白类或免疫应答类标志物的独立证据；检索“CRP IP-10 interferon gamma release assay cytokine biomarkers tuberculosis diagnosis systematic review”在 PubMed 没有命中。\n- 证据包中没有儿童、肺外结核或耐药结核的专门记录，也没有宿主转录标志物与尿 LAM/Xpert MTB/RIF 之间的头对头比较数据。\n- [1] 为系统评价方案，不含结果性证据；[2][3][5] 仅有题名层面的信息，不能据题名推断其结论方向。\n\n**方法**\n- PubMed：检索对象为结核病（tuberculosis）诊断相关的宿主血液转录组标志物、全血转录签名、单基因转录本、宿主反应基因签名，以及在 HIV 感染者中的结核病检测标志物与检测方法（尿 LAM、Xpert MTB/RIF）；实际执行的检索式“CRP IP-10 interferon gamma release assay cytokine biomarkers tuberculosis diagnosis systematic review”没有命中，该检索式记录于证据包。\n- 证据来源与数量：全部 6 条记录均来自 PubMed；Open Targets、gnomAD、ClinVar 在证据包中没有记录，因此无相应证据可用。\n- 检索参数、日期范围与接口细节证据包未记录。",
+  "verification": {
+    "cited": [
+      "PMID 34353800",
+      "PMID 31958400",
+      "PMID 41046860",
+      "PMID 32330522",
+      "PMID 31013272",
+      "PMID 24637544"
+    ],
+    "unverified": [],
+    "verified_count": 6,
+    "coverage": 1.0,
+    "ledger_size": 32,
+    "ledger": [
+      {
+        "identifier": "PMID 24637544",
+        "source": ".tmp/responses/pubmed-esummary-1797101478446.txt",
+        "snippet": "PMID 24637544\t2014 Jun 1\tAIDS\tComparative performance of urinary lipoarabinomannan assays and Xpert MTB/RIF in HIV-infected individuals."
+      },
+      {
+        "identifier": "PMID 30076971",
+        "source": ".tmp/responses/pubmed-esummary-1797101481994.txt",
+        "snippet": "PMID 30076971\t2019 Feb\tClin Microbiol Infect\tAcute phase proteins and IP-10 as triage tests for the diagnosis of tuberculosis: systematic review and meta-analysis."
+      },
+      {
+        "identifier": "PMID 31958400",
+        "source": ".tmp/responses/pubmed-esummary-1797101461008.txt",
+        "snippet": "PMID 31958400\t2020 Apr\tLancet Respir Med\tConcise whole blood transcriptional signatures for incipient tuberculosis: a systematic review and patient-level pooled meta-analysis."
+      },
+      {
+        "identifier": "PMID 34353800",
+        "source": ".tmp/responses/pubmed-esummary-1797101461008.txt",
+        "snippet": "PMID 34353800\t2021 Aug 5\tBMJ Open\tHost blood transcriptomic biomarkers of tuberculosis disease in people living with HIV: a systematic review protocol."
+      },
+      {
+        "identifier": "PMID 41046860",
+        "source": ".tmp/responses/pubmed-esummary-1797101461008.txt",
+        "snippet": "PMID 41046860\t2025 Nov\tLancet Microbe\tSingle-gene transcripts for subclinical tuberculosis: an individual participant data meta-analysis."
+      },
+      {
+        "identifier": "PMID 32330522",
+        "source": ".tmp/responses/pubmed-esummary-1797101461008.txt",
+        "snippet": "PMID 32330522\t2020 Jul\tJ Infect\tA transcriptional blood signature distinguishes early tuberculosis disease from latent tuberculosis infection and uninfected individuals in a Vietnamese cohort."
+      },
+      {
+        "identifier": "PMID 31013272",
+        "source": ".tmp/responses/pubmed-esummary-1797101461008.txt",
+        "snippet": "PMID 31013272\t2019 Apr\tPLoS Med\tHost-response-based gene signatures for tuberculosis diagnosis: A systematic comparison of 16 signatures."
+      },
+      {
+        "identifier": "PMID 36912017",
+        "source": ".tmp/responses/pubmed-esummary-1797101461008.txt",
+        "snippet": "PMID 36912017\t2023 Apr\tTuberc Respir Dis (Seoul)\tHost Blood Transcriptional Signatures as Candidate Biomarkers for Predicting Progression to Active Tuberculosis."
+      },
+      {
+        "identifier": "PMID 31472444",
+        "source": ".tmp/responses/pubmed-esummary-1797101461008.txt",
+        "snippet": "PMID 31472444\t2019 Sep\tTuberculosis (Edinb)\tDeveloping new TB biomarkers, are miRNA the answer?"
+      },
+      {
+        "identifier": "PMID 30105020",
+        "source": ".tmp/responses/pubmed-esummary-1797101461008.txt",
+        "snippet": "PMID 30105020\t2018\tFront Immunol\tMonocyte Subsets: Phenotypes and Function in Tuberculosis Infection."
+      },
+      {
+        "identifier": "PMID 39445833",
+        "source": ".tmp/responses/pubmed-esummary-1797101481994.txt",
+        "snippet": "PMID 39445833\t2024 Nov 13\tJ Clin Microbiol\tHost blood protein biomarkers to screen for tuberculosis disease: a systematic review and meta-analysis."
+      },
+      {
+        "identifier": "PMID 34911364",
+        "source": ".tmp/responses/pubmed-esummary-1797101481994.txt",
+        "snippet": "PMID 34911364\t2022 Feb 16\tJ Clin Microbiol\tBiomarkers That Correlate with Active Pulmonary Tuberculosis Treatment Response: a Systematic Review and Meta-analysis."
+      },
+      {
+        "identifier": "PMID 40521165",
+        "source": ".tmp/responses/pubmed-esummary-1797101481994.txt",
+        "snippet": "PMID 40521165\t2025 Jun\tEClinicalMedicine\tDiagnostic accuracy of point-of-care triage tests for pulmonary tuberculosis using host blood protein biomarkers: a systematic review and meta-analysis."
+      },
+      {
+        "identifier": "PMID 42638650",
+        "source": ".tmp/responses/pubmed-esummary-1797101481994.txt",
+        "snippet": "PMID 42638650\t2024\tFront Tuberc\tAnalyses of blood-derived host biomarkers for pulmonary tuberculosis diagnosis in human immunodeficiency virus co-infected individuals in sub-Saharan Africa: a systematic review and meta-analysis."
+      },
+      {
+        "identifier": "PMID 38602399",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 38602399\t2024 May 2\tMicrobiol Spectr\tComparison of targeted next-generation sequencing and the Xpert MTB/RIF assay for detection of Mycobacterium tuberculosis in clinical isolates and sputum specimens."
+      },
+      {
+        "identifier": "PMID 38956504",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 38956504\t2024 Jul 2\tBMC Infect Dis\tComparison of microscopic and xpert MTB diagnoses of presumptive mycobacteria tuberculosis infection: retrospective analysis of routine diagnosis at Cape Coast Teaching Hospital."
+      },
+      {
+        "identifier": "PMID 32520211",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 32520211\t2020\tRev Inst Med Trop Sao Paulo\tThe performance of an in-house loop-mediated isothermal amplification for the rapid detection of Mycobacterium tuberculosis in sputum samples in comparison with Xpert MTB/RIF, microscopy and culture."
+      },
+      {
+        "identifier": "PMID 24448973",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 24448973\t2014 Jan 21\tCochrane Database Syst Rev\tXpert® MTB/RIF assay for pulmonary tuberculosis and rifampicin resistance in adults."
+      },
+      {
+        "identifier": "PMID 41360588",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 41360588\t2025 Dec\tIndian J Tuberc\tComparing diagnostic accuracy: Xpert MTB/RIF Ultra vs. Xpert MTB/RIF for diagnosis of pulmonary tuberculosis."
+      },
+      {
+        "identifier": "PMID 33323655",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 33323655\t2020 Oct-Dec\tInt J Mycobacteriol\tPerformance of Xpert MTB/RIF in comparison with light-emitting diode-fluorescence microscopy and culture for detecting tuberculosis in pulmonary and extrapulmonary specimens in Bamako, Mali."
+      },
+      {
+        "identifier": "PMID 22241741",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 22241741\t2012 Aug\tEur Respir J\tClinical validation of Xpert MTB/RIF for the diagnosis of extrapulmonary tuberculosis."
+      },
+      {
+        "identifier": "PMID 26064681",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 26064681\t2015\tTuberc Res Treat\tComparison of Xpert MTB/RIF Assay and the Conventional Sputum Microscopy in Detecting Mycobacterium tuberculosis in Northern Thailand."
+      },
+      {
+        "identifier": "PMID 21814495",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 21814495\t2011 Jul\tPLoS Med\tComparison of Xpert MTB/RIF with other nucleic acid technologies for diagnosing pulmonary tuberculosis in a high HIV prevalence setting: a prospective study."
+      },
+      {
+        "identifier": "PMID 37667708",
+        "source": ".tmp/responses/pubmed-esummary-1797101483577.txt",
+        "snippet": "PMID 37667708\t2023 Aug\tCureus\tA Comparative Analysis of Microscopy, Culture, and the Xpert Mycobacterium tuberculosis/Rifampicin Assay in Diagnosing Pulmonary Tuberculosis in Human Immunodeficiency-Positive Individuals."
+      },
+      {
+        "identifier": "PMID 35690363",
+        "source": ".tmp/responses/pubmed-esummary-1797101488329.txt",
+        "snippet": "PMID 35690363\t2022 Sep\tInt J Infect Dis\tLateral flow urine lipoarabinomannan assay for extrapulmonary tuberculosis diagnosis in adults who are HIV-positive."
+      },
+      {
+        "identifier": "PMID 36657360",
+        "source": ".tmp/responses/pubmed-esummary-1797101488329.txt",
+        "snippet": "PMID 36657360\t2023 Mar\tDiagn Microbiol Infect Dis\tDiagnostic accuracy of urine based lipoarabinomannan point of care tuberculosis diagnostic test in HIV negative children: a systematic review and meta-analysis."
+      },
+      {
+        "identifier": "PMID 34007476",
+        "source": ".tmp/responses/pubmed-esummary-1797101488329.txt",
+        "snippet": "PMID 34007476\t2021\tSouth Afr J HIV Med\tUrine lipoarabinomannan for rapid tuberculosis diagnosis in HIV-infected adult outpatients in Khayelitsha."
+      },
+      {
+        "identifier": "PMID 35357206",
+        "source": ".tmp/responses/pubmed-esummary-1797101488329.txt",
+        "snippet": "PMID 35357206\t2022 Apr 27\tMicrobiol Spectr\tDiagnostic Accuracy of Urine Lipoarabinomannan Testing in Early Morning Urine versus Spot Urine for Diagnosis of Tuberculosis among People with HIV."
+      },
+      {
+        "identifier": "PMID 22536883",
+        "source": ".tmp/responses/pubmed-esummary-1797101488329.txt",
+        "snippet": "PMID 22536883\t2012 Apr 26\tBMC Infect Dis\tPoint-of-care detection of lipoarabinomannan (LAM) in urine for diagnosis of HIV-associated tuberculosis: a state of the art review."
+      },
+      {
+        "identifier": "PMID 37010068",
+        "source": ".tmp/responses/pubmed-esummary-1797101488329.txt",
+        "snippet": "PMID 37010068\t2023 Apr 11\tACS Nano\tSensitive Urine Immunoassay for Visualization of Lipoarabinomannan for Noninvasive Tuberculosis Diagnosis."
+      },
+      {
+        "identifier": "PMID 32761178",
+        "source": ".tmp/responses/pubmed-esummary-1797101488329.txt",
+        "snippet": "PMID 32761178\t2021 May 4\tClin Infect Dis\tAccuracy of a Novel Urine Test, Fujifilm SILVAMP Tuberculosis Lipoarabinomannan, for the Diagnosis of Pulmonary Tuberculosis in Children."
+      },
+      {
+        "identifier": "PMID 38309962",
+        "source": ".tmp/responses/pubmed-esummary-1797101488329.txt",
+        "snippet": "PMID 38309962\t2024 Feb 12\tZhonghua Jie He He Hu Xi Za Zhi\t[Evaluation of the efficacy of urine-based lipoarabinomannan antigen test in the diagnosis of pulmonary tuberculosis]."
+      }
+    ],
+    "citation_error": "",
+    "citation_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "passed": true,
+  "reason": "ok",
+  "classification": "none",
+  "turns": 5,
+  "elapsed_sec": 103.64,
+  "usage": {
+    "prompt_tokens": 16461,
+    "completion_tokens": 3906,
+    "total_tokens": 20367
+  },
+  "tool_path": {
+    "tools": [
+      "read",
+      "subagent",
+      "subagent",
+      "subagent"
+    ],
+    "mcp_tools": [],
+    "skill_commands": []
+  },
+  "mcp_status": [],
+  "runner": "pipeline",
+  "route": {
+    "name": "evidence",
+    "source": "jev",
+    "prompt_case": "jev_ok"
+  },
+  "decision": {
+    "level": "human_review",
+    "reasons": [
+      "critic 标出阻断问题：答案明确说明了现有证据不足以确定主要标志物，也未提供个人诊疗建议，但交付前需修正缺乏证据支撑的 IGRA 分类和检索范围描述，并补足 [4] 的题名级结果。"
+    ],
+    "checks": {
+      "unverified": 0,
+      "cited": 6,
+      "verified_count": 6,
+      "evidence": 6,
+      "sources": 1,
+      "gaps": 3,
+      "external": 0,
+      "digest_truncated": false,
+      "citation_error": "",
+      "critic": "revise",
+      "route": "evidence",
+      "source": "jev",
+      "prompt_case": "jev_ok",
+      "boundary": "",
+      "jev_status": "ok"
+    }
+  },
+  "critic": {
+    "model": "codex/gpt-6.2-sol",
+    "status": "ok",
+    "verdict": "revise",
+    "blocking": true,
+    "issues": [
+      "证据 [6] 比较的是尿 LAM 检测与 Xpert MTB/RIF，未涉及 IGRA，无法支持答案中对 IGRA 的分类。",
+      "方法段将六条记录的主题表述为实际检索范围，但证据包只记录了一条未命中的检索式，未交代六条记录是如何检出的。"
+    ],
+    "missing": [
+      "应保留 [4] 题名报告的定性结果，即该血液转录签名在越南队列中区分了早期结核病、潜伏结核感染和未感染者，同时注明证据包未提供区分效能或效应量。"
+    ],
+    "reason": "答案明确说明了现有证据不足以确定主要标志物，也未提供个人诊疗建议，但交付前需修正缺乏证据支撑的 IGRA 分类和检索范围描述，并补足 [4] 的题名级结果。"
+  },
+  "subagents": [
+    {
+      "kind": "literature",
+      "mode": "fallback",
+      "fallback_reason": "工具调用预算耗尽",
+      "status": "ok",
+      "items": 5,
+      "ms": 2393
+    },
+    {
+      "kind": "literature",
+      "mode": "fallback",
+      "fallback_reason": "轮次预算耗尽",
+      "status": "partial",
+      "items": 0,
+      "ms": 546
+    },
+    {
+      "kind": "literature",
+      "mode": "fallback",
+      "fallback_reason": "轮次预算耗尽",
+      "status": "ok",
+      "items": 1,
+      "ms": 1613
+    }
+  ],
+  "stop_reason": "sufficient",
+  "request_id": "20261213-84d2f1",
+  "audit_path": "/mnt/c/ZYS/Project/simple-agent/.mainlines/main/.tmp/audit/20261213/20261213-84d2f1.json",
+  "first_error": "none",
+  "error": "",
+  "calls": 4,
+  "subagent_steps": 6,
+  "timings": {
+    "route_ms": 353,
+    "gather_ms": 45552,
+    "orchestrator_rounds": 3,
+    "orchestrator_calls": 4,
+    "answer_ms": 28625,
+    "verify_ms": 4396,
+    "critic_ms": 21892,
+    "total_ms": 100822
+  },
+  "jev": {
+    "status": "ok",
+    "verdict": "research",
+    "attempts": 1,
+    "probability": 0.04,
+    "reason": "Jev 个人诊疗概率 0.04"
+  }
+}

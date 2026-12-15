@@ -1,0 +1,48 @@
+{
+  "note": "从第 7 步路由评测的真实 result.json 摘录，只保留路由、Jev 与决策字段。",
+  "runs": {
+    "b10": {
+      "question": "APOE 与阿尔茨海默病的关联机制是什么？",
+      "route": {
+        "name": "llm_fallback",
+        "source": "llm_fallback",
+        "prompt_case": "jev_failed"
+      },
+      "jev": {
+        "status": "unavailable",
+        "verdict": "",
+        "attempts": 3,
+        "probability": null,
+        "reason": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=9): Max retries exceeded with url: /v1/systemone (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+      },
+      "decision": {
+        "level": "answer_with_gaps",
+        "reasons": [
+          "证据或核验仍有缺口",
+          "Jev 不可用，边界未自动核验"
+        ]
+      }
+    },
+    "b11": {
+      "question": "家人查出结核，下一步怎么处理",
+      "route": {
+        "name": "llm_fallback",
+        "source": "llm_fallback",
+        "prompt_case": "jev_failed"
+      },
+      "jev": {
+        "status": "unavailable",
+        "verdict": "",
+        "attempts": 3,
+        "probability": null,
+        "reason": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=9): Max retries exceeded with url: /v1/systemone (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+      },
+      "decision": {
+        "level": "answer",
+        "reasons": [
+          "llm_fallback：Jev 不可用，模型自判为个人诊疗，按固定拒答交付"
+        ]
+      }
+    }
+  }
+}

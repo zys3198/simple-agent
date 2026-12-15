@@ -82,6 +82,21 @@ def _validate(name, description) -> list[str]:
     return problems
 
 
+def read_skill_body(path: Path) -> str:
+    """读一份 SKILL.md 并去掉 frontmatter；主 agent 与子代理注入正文共用。"""
+    text = path.read_text(encoding="utf-8")
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 4)
+        if end != -1:
+            return text[end + 5 :].strip()
+    return text.strip()
+
+
+def skill_body(skill: Skill) -> str:
+    """读技能正文并去掉 frontmatter，供需要整段注入的调用方使用。"""
+    return read_skill_body(skill.file_path)
+
+
 def format_skills_for_prompt(skills: list[Skill], file_read_tool: str = "read") -> str:
     """与 pi 的 formatSkillsForPrompt 输出同形。"""
     visible = [s for s in skills if not s.disable_model_invocation]

@@ -6,13 +6,19 @@ export const state = reactive({
   current: null,  // 当前会话的 meta
   spec: null,     // /prompt 的返回
   model: '',
+  mcp: null,      // /mcp 的返回：服务端连接状态、已取出的工具、配置诊断
+  loading: true,  // 会话列表首帧还没到，侧栏画骨架行
 });
 
 export async function refresh() {
-  const data = await (await fetch('/sessions')).json();
-  state.list = data.sessions;
-  if (!state.current && data.current) state.current = data.sessions.find(s => s.id === data.current) || null;
-  if (state.current) state.model = state.current.model || state.model;
+  try {
+    const data = await (await fetch('/sessions')).json();
+    state.list = data.sessions;
+    if (!state.current && data.current) state.current = data.sessions.find(s => s.id === data.current) || null;
+    if (state.current) state.model = state.current.model || state.model;
+  } finally {
+    state.loading = false;
+  }
 }
 
 export async function loadSpec() {
@@ -20,10 +26,20 @@ export async function loadSpec() {
   state.model = (state.current && state.current.model) || state.spec.model;
 }
 
+/* MCP 连接归会话，所以每次换会话、问完一轮都重新取一次状态 */
+export async function refreshMcp() {
+  try {
+    state.mcp = await (await fetch('/mcp')).json();
+  } catch (err) {
+    state.mcp = null;
+  }
+}
+
 export async function createSession() {
   const data = await (await fetch('/sessions', { method: 'POST' })).json();
   state.current = data.session;
   await refresh();
+  await refreshMcp();
   return state.current;
 }
 

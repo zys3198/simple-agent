@@ -1,7 +1,7 @@
 <script setup>
 import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { ArrowDown } from 'lucide-vue-next';
-import { state, refresh, createSession, clearContext, pickModel } from '../composables/useSessions.js';
+import { state, refresh, createSession, clearContext, pickModel, refreshMcp } from '../composables/useSessions.js';
 import { chat, ask, abort, replay } from '../composables/useStream.js';
 import { rail, scrollToLatest } from '../composables/useRail.js';
 import ModelMenu from './ModelMenu.vue';
@@ -12,11 +12,19 @@ const items = ref([]);     // [{label, sub, run}]
 const index = ref(0);
 const locked = ref(false); // 弹窗（模型/技能）打开后不被输入变化重算
 
-const commands = [
-  { name: 'skill', hint: '点名一个技能，先读正文再答' },
-  { name: 'clear', hint: '清空本会话的模型上下文（记录保留）' },
-  { name: 'new', hint: '新建会话' },
-];
+// 白名单即执行：三个技能直接列成 /<技能名>，再加 /clear 与 /new，没有 /skill 子菜单
+function commandList() {
+  const skills = ((state.spec && state.spec.skills) || []).map(s => ({
+    name: s.name,
+    hint: s.description,
+    run: () => insertSkill(s.name),
+  }));
+  return [
+    ...skills,
+    { name: 'clear', hint: '清空本会话的模型上下文（记录保留）', run: doClear },
+    { name: 'new', hint: '新建会话', run: doNew },
+  ];
+}
 
 function setMenu(list, lock = false) {
   items.value = list;
@@ -34,12 +42,19 @@ function pick(item) {
 }
 
 function commandMenu(fragment) {
-  const hits = commands.filter(c => c.name.startsWith(fragment.toLowerCase()));
+  const hits = commandList().filter(c => c.name.startsWith(fragment.toLowerCase()));
   setMenu(hits.map(c => ({
     label: `/${c.name}`,
     sub: c.hint,
-    run: () => (c.name === 'skill' ? skillMenu() : c.name === 'clear' ? doClear() : doNew()),
+    run: c.run,
   })));
+}
+
+function insertSkill(name) {
+  value.value = `/${name} `;
+  closeMenu();
+  grow();
+  focus();
 }
 
 /* 模型清单平铺一行一个：带 auto/ codex/ 前缀，同一个后端再排名字 */
@@ -51,22 +66,6 @@ function modelMenu() {
     label: m.id,
     sub: `${m.id === state.model ? '当前 · ' : ''}${m.name}`,
     run: () => doPickModel(m.id),
-  })), true);
-}
-
-function skillMenu() {
-  value.value = '';
-  grow();
-  const skills = (state.spec && state.spec.skills) || [];
-  setMenu(skills.map(s => ({
-    label: `/${s.name}`,
-    sub: s.description,
-    run: () => {
-      value.value = `/${s.name} `;
-      closeMenu();
-      grow();
-      focus();
-    },
   })), true);
 }
 
@@ -120,6 +119,7 @@ async function doClear() {
   await clearContext();
   chat.ctxBase = '上下文已清空';
   chat.ctxRound = '';
+  await refreshMcp();
 }
 
 async function doNew() {
@@ -127,6 +127,7 @@ async function doNew() {
   closeMenu();
   await createSession();
   replay([]);
+  await refreshMcp();
 }
 
 function focus() { if (ta.value) ta.value.focus(); }
@@ -167,8 +168,10 @@ function menuKey(e) {
 }
 
 function onKeydown(e) {
+  // 输入法组合期间（含候选框里的回车与 Esc）按键归输入法，不触发菜单或发送
+  if (e.isComposing || e.keyCode === 229) return;
   if (menuKey(e)) return;
-  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
 }
 
 async function send() {
@@ -178,7 +181,19 @@ async function send() {
   grow();
   closeMenu();
   const final = await ask(text);
-  if (final) {
+  await refreshMcp();
+  if (final && final.command === 'new') {
+    if (final.session) state.current = final.session;
+    await refresh();
+    replay([]);
+  } else if (final && final.command === 'clear') {
+    chat.turns.pop();   // 斜杠命令不落库，也不该在对话区留一条假记录
+    chat.ctxBase = '上下文已清空';
+    chat.ctxRound = '';
+    await nextTick();
+    focus();
+    return;
+  } else if (final) {
     if (final.session) state.current = final.session;
     await refresh();
   }
@@ -187,6 +202,8 @@ async function send() {
 }
 
 function onEsc(e) {
+  // Esc 也可能是取消输入法候选，别把它当成中止
+  if (e.isComposing || e.keyCode === 229) return;
   if (e.key === 'Escape' && chat.busy) { e.preventDefault(); abort(); }
 }
 

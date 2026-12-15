@@ -67,7 +67,15 @@ async def read_stream(response: requests.Response, on_delta: DeltaFn | None) -> 
         payload = line[5:].strip()
         if payload == "[DONE]":
             break
-        chunk = json.loads(payload)
+        try:
+            chunk = json.loads(payload)
+        except json.JSONDecodeError:
+            # 网关偶尔回非 JSON 的心跳或错误页；把原文片段留在 error 里，不再让解析异常掀翻整个循环
+            error = f"网关返回了非 JSON 数据：{payload[:200]}"
+            break
+        if not isinstance(chunk, dict):
+            error = f"网关返回的 chunk 不是对象：{payload[:200]}"
+            break
         if chunk.get("error"):
             error = json.dumps(chunk["error"], ensure_ascii=False)[:300]
             break

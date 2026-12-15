@@ -73,6 +73,13 @@ async function commitRename(session) {
   await renameSession(session.id, title);
 }
 
+/* 改名输入框里的回车与 Esc：输入法组合期间不当作提交或取消 */
+function renameKey(e) {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+  else if (e.key === 'Escape') { e.preventDefault(); renaming.value = ''; }
+}
+
 async function remove() {
   const session = menu.value.session;
   closeMenu();
@@ -86,6 +93,7 @@ async function remove() {
 }
 
 function onEsc(e) {
+  if (e.isComposing || e.keyCode === 229) return;
   if (e.key !== 'Escape') return;
   const wasOpen = !!menu.value;
   closeMenu();
@@ -104,7 +112,13 @@ onUnmounted(() => document.removeEventListener('keydown', onEsc));
       <button class="btn" type="button" @click="create"><Plus :size="15" :stroke-width="1.75" />新建会话</button>
       <input id="search" v-model="search" type="search" placeholder="搜索会话标题或首个问题" aria-label="搜索会话">
     </div>
-    <div id="rows" role="list">
+    <div v-if="state.loading" class="sk-row" role="status" aria-label="正在加载会话">
+      <span v-for="i in 3" :key="i" class="sk-item" aria-hidden="true">
+        <span class="sk-bar w1"></span>
+        <span class="sk-bar w2"></span>
+      </span>
+    </div>
+    <div v-else id="rows" role="list">
       <div v-if="!rows.length" class="row hint">{{ state.list.length ? '没有匹配的会话' : '还没有会话' }}</div>
       <div v-for="s in rows" :key="s.id" class="row" role="listitem" tabindex="0"
            :aria-current="state.current && state.current.id === s.id"
@@ -115,8 +129,7 @@ onUnmounted(() => document.removeEventListener('keydown', onEsc));
         <input v-if="renaming === s.id" id="rename" :ref="focusRename" v-model="renameValue"
                aria-label="会话标题"
                @click.stop
-               @keydown.enter.prevent="$event.target.blur()"
-               @keydown.esc.prevent="renaming = ''"
+               @keydown="renameKey"
                @blur="commitRename(s)">
         <template v-else>
           <span class="t">{{ s.title || '新会话' }}</span>

@@ -1,5 +1,6 @@
 /* 一轮问答的状态与 NDJSON 流：聊天区与右栏都从这份 turns 渲染 */
 import { reactive } from 'vue';
+import { blankPipeline, normalizePipeline } from '../lib/pipeline.js';
 
 export const chat = reactive({
   turns: [],
@@ -11,8 +12,12 @@ export const chat = reactive({
 
 /* 右栏轨迹只画这几类事件；delta 不进数组，否则每次追字都要重画整栏 */
 const KEPT = new Set([
-  'turn_start', 'request_start', 'message_end', 'tool_execution_start', 'tool_execution_end',
-  'loop_stop', 'forced_final_answer',
+  'turn_start', 'request_start', 'context_compressed', 'message_end',
+  'tool_execution_start', 'tool_execution_end', 'loop_stop', 'forced_final_answer',
+  'route_decision', 'orchestrator_start', 'orchestrator_end', 'tool_call_skipped',
+  'evidence_plan', 'subagent_start', 'subagent_end',
+  'verification_result', 'revision_requested', 'revision_end', 'fusion_result',
+  'critic_start', 'critic_result', 'decision', 'pipeline_end',
 ]);
 
 function blankTurn(question) {
@@ -22,6 +27,8 @@ function blankTurn(question) {
     text: '',
     answer: '',
     verification: null,
+    decision: '',
+    pipeline: blankPipeline(),
     events: [],
     errors: [],          // 工具报错，在聊天区过程块下方露一行
     calls: 0,
@@ -35,6 +42,7 @@ function blankTurn(question) {
 }
 
 export function applyEvent(turn, ev) {
+  const pipe = turn.pipeline;
   if (KEPT.has(ev.type)) turn.events.push(ev);
   switch (ev.type) {
     case 'turn_start':
@@ -52,6 +60,9 @@ export function applyEvent(turn, ev) {
       chat.ctxRound = '';
       break;
     }
+    case 'context_compressed':
+      chat.ctxBase += ` · 折叠 ${ev.count} 条旧工具结果`;
+      break;
     case 'message_end': {
       const u = ev.summary && ev.summary.usage;
       if (u) {
@@ -67,6 +78,123 @@ export function applyEvent(turn, ev) {
     case 'tool_execution_end':
       if (ev.is_error) turn.errors.push(`${ev.tool_name} 返回错误，已记入右栏轨迹`);
       break;
+    case 'route_decision':
+      if (pipe) {
+        pipe.route = {
+          name: ev.route || '',
+          reason: ev.reason || '',
+          source: ev.source || '',
+          prompt_case: ev.prompt_case || '',
+        };
+        pipe.stage = 'subagents';
+      }
+      break;
+    case 'orchestrator_start':
+      if (pipe) {
+        pipe.orchestrator = { ...ev, rounds: 0, tool_calls: 0 };
+        pipe.stage = 'subagents';
+      }
+      break;
+    case 'orchestrator_end':
+      if (pipe) {
+        pipe.orchestrator = { ...(pipe.orchestrator || {}), ...ev };
+        pipe.stage = 'answer';
+      }
+      break;
+    case 'tool_call_skipped':
+      if (pipe) pipe.skipped = (pipe.skipped || 0) + 1;
+      break;
+    case 'evidence_plan':
+      if (pipe) pipe.plan = ev.tasks || [];
+      break;
+    case 'subagent_start':
+      if (pipe) {
+        if (!pipe.subagents.some(s => s.id === ev.id)) pipe.subagents.push({ ...ev });
+        pipe.stage = 'subagents';
+      }
+      break;
+    case 'subagent_end':
+      if (pipe) {
+        const row = pipe.subagents.find(s => s.id === ev.id);
+        const merged = {
+          ...(row || {}),
+          ...ev,
+          identifiers: ev.identifiers || (row && row.identifiers) || [],
+          raw_files: ev.raw_files || (row && row.raw_files) || [],
+          gaps: ev.gaps || (row && row.gaps) || [],
+          commands: ev.commands || (row && row.commands) || [],
+        };
+        if (row) Object.assign(row, merged);
+        else pipe.subagents.push(merged);
+        pipe.stage = 'answer';
+      }
+      break;
+    case 'verification_result':
+      if (pipe) {
+        pipe.verifications.push({ ...ev, round: ev.round ?? pipe.verifications.length + 1 });
+        pipe.stage = 'verify';
+      }
+      break;
+    case 'revision_requested':
+      if (pipe) {
+        pipe.revisions.push({
+          round: ev.round ?? pipe.revisions.length + 1,
+          unverified: ev.unverified || [],
+          chars: 0,
+        });
+        pipe.stage = 'revision';
+      }
+      break;
+    case 'revision_end':
+      if (pipe) {
+        const last = pipe.revisions[pipe.revisions.length - 1];
+        if (last) {
+          last.chars = ev.chars ?? last.chars ?? 0;
+          if (ev.round !== undefined) last.round = ev.round;
+        } else {
+          pipe.revisions.push({ round: ev.round ?? 1, unverified: [], chars: ev.chars ?? 0 });
+        }
+        pipe.stage = 'verify';
+      }
+      break;
+    case 'fusion_result':
+      if (pipe) {
+        pipe.fusion = { ...ev };
+        pipe.stage = 'fusion';
+      }
+      break;
+    case 'critic_start':
+      if (pipe) {
+        pipe.critic = { model: ev.model || '', status: 'running' };
+        pipe.stage = 'critic';
+      }
+      break;
+    case 'critic_result':
+      if (pipe) {
+        pipe.critic = { ...ev };
+        pipe.stage = 'decision';
+      }
+      break;
+    case 'decision':
+      if (pipe) {
+        pipe.decision = { level: ev.level || '', reasons: ev.reasons || [], checks: ev.checks || [] };
+        pipe.stage = 'decision';
+      }
+      break;
+    case 'pipeline_end':
+      if (pipe) {
+        pipe.ms = ev.ms ?? pipe.ms ?? 0;
+        // 决策事件缺档位时用收尾事件补齐，细节里已有的理由与检查不丢
+        if (ev.level && !(pipe.decision && pipe.decision.level)) {
+          pipe.decision = {
+            level: ev.level,
+            reasons: (pipe.decision && pipe.decision.reasons) || [],
+            checks: (pipe.decision && pipe.decision.checks) || [],
+          };
+        }
+        pipe.stage = 'done';
+      }
+      break;
   }
 }
 
@@ -75,6 +203,17 @@ function finish(turn, data) {
   turn.text = '';      // 流式文本已经被带格式的答案取代
   turn.answer = data.answer || '（没有返回正文）';
   turn.verification = data.verification || {};
+  const rebuilt = turn.pipeline;
+  turn.pipeline = normalizePipeline(data.pipeline || rebuilt, rebuilt);
+  if (turn.pipeline) turn.pipeline.requestId = data.request_id || (turn.pipeline.requestId || '');
+  turn.decision = data.decision || '';
+  if (turn.pipeline) {
+    // 最终载荷没带 decision 时用顶层档位补齐，流程条仍能显示决策步
+    if (turn.decision && !turn.pipeline.decision) {
+      turn.pipeline.decision = { level: turn.decision, reasons: [], checks: [] };
+    }
+    turn.pipeline.stage = 'done';
+  }
   turn.phase = 'done';
 }
 
@@ -95,24 +234,37 @@ function usageOf(events) {
   return usage;
 }
 
-/* 回放：把落盘的记录装成同一套 turns，聊天区与右栏都走同一份渲染 */
+/* 回放：把落盘的记录装成同一套 turns，聊天区与右栏都走同一份渲染。
+   旧记录没有 pipeline 时，用同一套 applyEvent 从事件里重建一份。 */
 export function replay(rows) {
   chat.turns = (rows || []).map(r => {
     const events = (r.events || []).filter(ev => KEPT.has(ev.type));
-    return {
-      ...blankTurn(r.question),
-      reasoning: r.reasoning || '',
-      answer: r.answer,
-      verification: r.verification || {},
-      events,
-      errors: events.filter(ev => ev.type === 'tool_execution_end' && ev.is_error)
-        .map(ev => `${ev.tool_name} 返回错误，已记入右栏轨迹`),
-      turns: r.turns,
-      calls: r.calls,
-      usage: usageOf(events),
-      phase: 'done',
-      fold: false,
-    };
+    const turn = blankTurn(r.question);
+    const base = chat.ctxBase;
+    const round = chat.ctxRound;
+    for (const ev of events) applyEvent(turn, ev);
+    chat.ctxBase = base;   // 历史事件不该改写页脚的当前上下文计量
+    chat.ctxRound = round;
+    turn.events = events;
+    turn.reasoning = r.reasoning || '';
+    turn.answer = r.answer;
+    turn.verification = r.verification || {};
+    turn.turns = r.turns ?? turn.turns;
+    turn.calls = r.calls ?? turn.calls;
+    turn.usage = usageOf(events);
+    turn.phase = 'done';
+    turn.fold = false;
+    turn.railOpen = false;   // 历史轮默认收起，当前轮问的时候才展开
+    const rebuilt = turn.pipeline;
+    turn.pipeline = normalizePipeline(r.pipeline || rebuilt, rebuilt);   // 落盘的 pipeline 优先，缺核验数组时用事件或最终结果补齐
+    turn.decision = r.decision || '';
+    if (turn.pipeline) {
+      if (turn.decision && !turn.pipeline.decision) {
+        turn.pipeline.decision = { level: turn.decision, reasons: [], checks: [] };
+      }
+      turn.pipeline.stage = 'done';
+    }
+    return turn;
   });
   chat.busy = false;
   chat.gen++;
